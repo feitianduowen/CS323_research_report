@@ -1,0 +1,57 @@
+# Credentials and private machine configuration
+password
+password.*
+*password*
+*passwd*
+.env
+.env.*
+!.env.example
+secrets/
+private/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.local
+
+# Build and downloaded dependencies
+build/
+cmake-build-*/
+third_party/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.out
+
+# Large or potentially machine-identifying intermediate output
+output/*
+!output/README.md
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+*.log
+
+# LaTeX temporary files; keep source, bibliography and final PDF
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*~
