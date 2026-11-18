@@ -44,6 +44,8 @@ Ubuntu WSL2，Clang 18.1.3 编译层函数，G++ 13.3 编译独立驱动并链�
 
 两个采样窗口独立复测了单输出与双输出的融合收益，并在 256×512×512 上用相同输入对比 A、C 开关 LLVM 自动向量化的效果。逐进程区间、MatMul 指令对照与可复现脚本收录在[两项补充实验](supplement/README.md)。
 
+使用真实的 PyTorch TorchInductor CPU 后端复核这两个形状时，单输出图生成 `addmm` 加原地 ReLU，双输出图保留矩阵乘积并在一个循环中完成偏置和激活。[TorchInductor 的图、调度 IR 与输出校验](inductor/README.md)
+
 ## 复现
 
 在仓库根目录、具有 clang-18 和 g++ 的 x86-64 Linux/WSL 中运行下列命令。第一步使用 Python 标准库，第二步还需 NumPy、Matplotlib，可在 Windows 上对同一结果目录运行。生成的 C、LLVM IR 和汇编直接放在结果目录的 generated 子目录下。manifest 记录开跑时的 Git 基点及三个实验源文件的 SHA-256。
