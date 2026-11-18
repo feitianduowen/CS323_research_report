@@ -1,0 +1,374 @@
+{
+  "A": {
+    "inputs": {
+      "X": "MxK",
+      "W": "KxN",
+      "b": "N"
+    },
+    "before": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "after": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "Y"
+    ],
+    "tile": null
+  },
+  "B": {
+    "inputs": {
+      "X": "MxK",
+      "W": "KxN",
+      "b": "N"
+    },
+    "before": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "after": [
+      {
+        "value": "Y",
+        "op": "MatMulWithBiasReLU",
+        "args": [
+          "X",
+          "W",
+          "b"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "Y"
+    ],
+    "tile": null
+  },
+  "C": {
+    "inputs": {
+      "X": "MxK",
+      "W": "KxN",
+      "b": "N"
+    },
+    "before": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "after": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "Y"
+    ],
+    "tile": [
+      8,
+      32,
+      32
+    ]
+  },
+  "D": {
+    "inputs": {
+      "X": "MxK",
+      "W": "KxN",
+      "b": "N"
+    },
+    "before": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "after": [
+      {
+        "value": "Y",
+        "op": "MatMulWithBiasReLU",
+        "args": [
+          "X",
+          "W",
+          "b"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "Y"
+    ],
+    "tile": [
+      8,
+      32,
+      32
+    ]
+  },
+  "C2": {
+    "inputs": {
+      "X": "MxK",
+      "W": "KxN",
+      "b": "N"
+    },
+    "before": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "after": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "T",
+      "Y"
+    ],
+    "tile": [
+      8,
+      32,
+      32
+    ]
+  },
+  "D2": {
+    "inputs": {
+      "X": "MxK",
+      "W": "KxN",
+      "b": "N"
+    },
+    "before": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "after": [
+      {
+        "value": "T,Y",
+        "op": "MatMulWithBiasReLU",
+        "args": [
+          "X",
+          "W",
+          "b"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "T",
+      "Y"
+    ],
+    "tile": [
+      8,
+      32,
+      32
+    ]
+  }
+}
