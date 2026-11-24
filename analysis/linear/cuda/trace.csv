@@ -1,0 +1,13 @@
+start_ns,end_ns,kernel
+524821192,524825256,"void gemm<(bool)0, (bool)1>(const float *, const float *, const float *, float *, float *, int)"
+524874887,524876199,"post(const float *, const float *, float *)"
+524916583,524920071,"void gemm<(bool)1, (bool)0>(const float *, const float *, const float *, float *, float *, int)"
+524924583,524927783,"void gemm<(bool)0, (bool)1>(const float *, const float *, const float *, float *, float *, int)"
+524931335,524932615,"post(const float *, const float *, float *)"
+524946791,524950311,"void gemm<(bool)1, (bool)1>(const float *, const float *, const float *, float *, float *, int)"
+527586299,527657659,"void gemm<(bool)0, (bool)1>(const float *, const float *, const float *, float *, float *, int)"
+527660667,527662011,"post(const float *, const float *, float *)"
+527664635,527735579,"void gemm<(bool)1, (bool)0>(const float *, const float *, const float *, float *, float *, int)"
+527738267,527808954,"void gemm<(bool)0, (bool)1>(const float *, const float *, const float *, float *, float *, int)"
+527812154,527813466,"post(const float *, const float *, float *)"
+527816186,527887002,"void gemm<(bool)1, (bool)1>(const float *, const float *, const float *, float *, float *, int)"

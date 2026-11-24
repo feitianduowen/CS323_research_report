@@ -1,0 +1,118 @@
+[
+  {
+    "outputs": [
+      "Y"
+    ],
+    "graph": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "launches": [
+      "gemm<false, true><<<grid, block>>>(x, w, b, t, y, k);",
+      "post<<<M * N / 256, 256>>>(t, b, y);"
+    ]
+  },
+  {
+    "outputs": [
+      "Y"
+    ],
+    "graph": [
+      {
+        "value": "Y",
+        "op": "MatMulWithBiasReLU",
+        "args": [
+          "X",
+          "W",
+          "b"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "launches": [
+      "gemm<true, false><<<grid, block>>>(x, w, b, t, y, k);"
+    ]
+  },
+  {
+    "outputs": [
+      "T",
+      "Y"
+    ],
+    "graph": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "launches": [
+      "gemm<false, true><<<grid, block>>>(x, w, b, t, y, k);",
+      "post<<<M * N / 256, 256>>>(t, b, y);"
+    ]
+  },
+  {
+    "outputs": [
+      "T",
+      "Y"
+    ],
+    "graph": [
+      {
+        "value": "T,Y",
+        "op": "MatMulWithBiasReLU",
+        "args": [
+          "X",
+          "W",
+          "b"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "launches": [
+      "gemm<true, true><<<grid, block>>>(x, w, b, t, y, k);"
+    ]
+  }
+]

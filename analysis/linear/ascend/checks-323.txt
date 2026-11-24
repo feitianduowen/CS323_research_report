@@ -1,0 +1,12 @@
+PASS,16,single_split,Y,131072
+PASS,16,single_fused,Y,131072
+PASS,16,dual_split,Y,131072
+PASS,16,dual_split,T,131072
+PASS,16,dual_fused,Y,131072
+PASS,16,dual_fused,T,131072
+PASS,512,single_split,Y,131072
+PASS,512,single_fused,Y,131072
+PASS,512,dual_split,Y,131072
+PASS,512,dual_split,T,131072
+PASS,512,dual_fused,Y,131072
+PASS,512,dual_fused,T,131072

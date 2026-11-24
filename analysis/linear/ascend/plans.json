@@ -1,0 +1,118 @@
+[
+  {
+    "graph": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "Y"
+    ],
+    "launches": [
+      "product_only",
+      "post"
+    ]
+  },
+  {
+    "graph": [
+      {
+        "value": "Y",
+        "op": "MatMulWithBiasReLU",
+        "args": [
+          "X",
+          "W",
+          "b"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "Y"
+    ],
+    "launches": [
+      "fused_y"
+    ]
+  },
+  {
+    "graph": [
+      {
+        "value": "T",
+        "op": "MatMul",
+        "args": [
+          "X",
+          "W"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "U",
+        "op": "BiasAddColumns",
+        "args": [
+          "T",
+          "b"
+        ],
+        "shape": "MxN"
+      },
+      {
+        "value": "Y",
+        "op": "ReLU",
+        "args": [
+          "U"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "T",
+      "Y"
+    ],
+    "launches": [
+      "product_only",
+      "post"
+    ]
+  },
+  {
+    "graph": [
+      {
+        "value": "T,Y",
+        "op": "MatMulWithBiasReLU",
+        "args": [
+          "X",
+          "W",
+          "b"
+        ],
+        "shape": "MxN"
+      }
+    ],
+    "outputs": [
+      "T",
+      "Y"
+    ],
+    "launches": [
+      "fused_ty"
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+==WARNING== Could not deploy stock section files to "/home/apacsc49/Documents/NVIDIA Nsight Compute/2025.3.1/Sections".
+Set the HOME environment variable to a writable directory.
+==WARNING== Using "/opt/nvidia/nsight-compute/2025.3.1/target/linux-desktop-glibc_2_11_3-x64/../../sections" instead.
+==WARNING== See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#faq.
+==PROF== Connected to process 2623710 (/work/models)
+==PROF== Disconnected from process 2623710
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","2623710","models","127.0.0.1","void staged<2, 0, 0>(const float4 *, const float4 *, float4 *, int, unsigned int *)","1","7","(128, 1, 1)","(256, 1, 1)","0","9.0","Command line profiler metrics","smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct","%","86.13"
+"1","2623710","models","127.0.0.1","void staged<2, 1, 0>(const float4 *, const float4 *, float4 *, int, unsigned int *)","1","7","(128, 1, 1)","(256, 1, 1)","0","9.0","Command line profiler metrics","smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct","%","82.51"
