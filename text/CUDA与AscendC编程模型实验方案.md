@@ -1,6 +1,6 @@
 # CUDA 与 Ascend C 编程模型调查：实验方案
 
-**正文建议采用三个算子：向量加法讲搬运与等待，逐行 Softmax 讲 Shape 特化，已有的 MatMul + Bias + ReLU 讲调度代价。** 前两项已完成 CUDA 实测，Ascend C 对照待做；第三项已有两端实测。这样，每节都可以先写出一个读者熟悉的数学定义，再指出 CUDA C++ 和 Ascend C 分别把哪项决定交给程序员、Host 或编译器。[CUDA 实验结果](../analysis/models/cuda/README.md) · [选题原稿](<从 CUDA 到 Ascend C：AI 算子编程模型的演进与设计权衡.md>)
+**正文建议采用三个算子：向量加法讲搬运与等待，逐行 Softmax 讲 Shape 特化，已有的 MatMul + Bias + ReLU 讲调度代价。** 三项均已有 CUDA 与 Ascend C 真机结果。2026-11-25 已核验 910B3 独占队列的 Add 和 Softmax 对照。每节可先给出数学定义，再指出 CUDA C++ 和 Ascend C 分别把哪项决定交给程序员、Host 或编译器。[CUDA 实验结果](../analysis/models/cuda/README.md) · [Ascend C 实验结果](../analysis/models/ascend/README.md) · [选题原稿](<从 CUDA 到 Ascend C：AI 算子编程模型的演进与设计权衡.md>)
 
 ## 先用好已有实验
 
