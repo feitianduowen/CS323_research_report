@@ -1,0 +1,30 @@
+16 logical: w = add(u,v); uses = ['matmul']
+A 38.4912 us w.nd = add(u.nd, v.nd); y = matmul(w.nd); return y
+B 42.9987 us w.nd = add(u.nd, v.nd); w.nz = pack(w.nd); y = matmul(w.nz); return y
+C 41.2988 us w.nz = add(u.nd, v.nd); y = matmul(w.nz); return y
+selected A
+16 logical: w = add(u,v); uses = ['matmul', 'return.nd']
+A 38.4912 us w.nd = add(u.nd, v.nd); y = matmul(w.nd); return y, w.nd
+B 43.1088 us w.nd = add(u.nd, v.nd); w.nz = pack(w.nd); y = matmul(w.nz); return y, w.nd
+C 41.415 us w.nz, w.nd = add(u.nd, v.nd); y = matmul(w.nz); return y, w.nd
+selected A
+512 logical: w = add(u,v); uses = ['matmul']
+A 60.9412 us w.nd = add(u.nd, v.nd); y = matmul(w.nd); return y
+B 86.9787 us w.nd = add(u.nd, v.nd); w.nz = pack(w.nd); y = matmul(w.nz); return y
+C 80.47 us w.nz = add(u.nd, v.nd); y = matmul(w.nz); return y
+selected A
+512 logical: w = add(u,v); uses = ['matmul', 'return.nd']
+A 60.9375 us w.nd = add(u.nd, v.nd); y = matmul(w.nd); return y, w.nd
+B 87.06 us w.nd = add(u.nd, v.nd); w.nz = pack(w.nd); y = matmul(w.nz); return y, w.nd
+C 81.2225 us w.nz, w.nd = add(u.nd, v.nd); y = matmul(w.nz); return y, w.nd
+selected A
+8192 logical: w = add(u,v); uses = ['panel']
+A 933.9038 us w.nd = add(u.nd, v.nd); y = panel(w.nd); return y
+B 5468.3738 us w.nd = add(u.nd, v.nd); w.nz = pack(w.nd); y = panel(w.nz); return y
+C 4623.8527 us w.nz = add(u.nd, v.nd); y = panel(w.nz); return y
+selected A
+8192 logical: w = add(u,v); uses = ['panel', 'return.nd']
+A 933.93 us w.nd = add(u.nd, v.nd); y = panel(w.nd); return y, w.nd
+B 5466.2061 us w.nd = add(u.nd, v.nd); w.nz = pack(w.nd); y = panel(w.nz); return y, w.nd
+C 4741.3774 us w.nz, w.nd = add(u.nd, v.nd); y = panel(w.nz); return y, w.nd
+selected A

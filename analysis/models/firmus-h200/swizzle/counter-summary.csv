@@ -1,0 +1,9 @@
+case,size,swizzle,ld_bank_conflicts,st_bank_conflicts,st_wavefronts
+rowcopy,1,0,30406,19230,84766
+rowcopy,1,1,25852,18430,83966
+transpose,1,0,11082,482558,548094
+transpose,1,1,27442,18692,84228
+gemm,16,0,0,0,0
+gemm,16,1,4429,0,0
+gemm,512,0,0,0,0
+gemm,512,1,4132,0,0

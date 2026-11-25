@@ -1,0 +1,59 @@
+component 16 0 convert=4.128us produce_both=4.300us produce_nd=3.746us produce_nz=4.290us read_nd=38.455us read_nz=38.339us
+component 512 0 convert=28.498us produce_both=29.619us produce_nd=6.811us produce_nz=28.853us read_nd=54.945us read_nz=52.464us
+component 8192 0 convert=4553.665us produce_both=4727.841us produce_nd=849.071us produce_nz=4612.546us read_nd=34.395us read_nz=19.099us
+graph 16 0 A=39.223us B=42.999us C=41.387us
+  held-out 902 selected A fastest A
+  held-out 903 selected A fastest A
+graph 16 1 A=39.225us B=43.131us C=41.436us
+  held-out 902 selected A fastest A
+  held-out 903 selected A fastest A
+graph 512 0 A=60.854us B=86.710us C=80.453us
+  held-out 902 selected A fastest A
+  held-out 903 selected A fastest A
+graph 512 1 A=60.841us B=86.705us C=81.266us
+  held-out 902 selected A fastest A
+  held-out 903 selected A fastest A
+graph 8192 0 A=933.584us B=5468.195us C=4623.188us
+  held-out 902 selected A fastest A
+  held-out 903 selected A fastest A
+graph 8192 1 A=933.640us B=5466.206us C=4743.536us
+  held-out 902 selected A fastest A
+  held-out 903 selected A fastest A
+post_graph 16 0 16x64=42.735us 8x512=40.761us
+post_graph 512 0 16x64=58.982us 8x512=57.152us
+post_only 16 0 16x64=5.321us 8x512=4.198us
+post_only 512 0 16x64=5.124us 8x512=3.704us
+reuse 16 1 A=41.120us B=54.040us C=42.120us
+  paired A-B -10.760us; B wins 10/75
+reuse 16 4 A=155.780us B=167.660us C=154.880us
+  paired A-B -8.440us; B wins 6/75
+reuse 16 16 A=616.840us B=625.140us C=612.480us
+  paired A-B -7.740us; B wins 22/75
+reuse 16 128 A=4913.200us B=4878.960us C=4864.520us
+  paired A-B 45.880us; B wins 50/75
+reuse 16 256 A=9819.740us B=9741.880us C=9727.940us
+  paired A-B 85.240us; B wins 50/75
+reuse 512 1 A=56.080us B=83.080us C=53.760us
+  paired A-B -26.680us; B wins 1/75
+reuse 512 2 A=111.040us B=134.780us C=105.880us
+  paired A-B -23.120us; B wins 1/75
+reuse 512 4 A=220.560us B=239.720us C=210.660us
+  paired A-B -18.940us; B wins 2/75
+reuse 512 8 A=440.040us B=448.080us C=420.040us
+  paired A-B -8.440us; B wins 8/75
+reuse 512 16 A=878.860us B=867.620us C=838.620us
+  paired A-B 11.500us; B wins 64/75
+reuse 512 32 A=1755.980us B=1704.480us C=1674.380us
+  paired A-B 51.640us; B wins 75/75
+reuse 512 64 A=3508.700us B=3375.460us C=3346.520us
+  paired A-B 132.240us; B wins 75/75
+reuse 512 96 A=5260.760us B=5049.980us C=5020.940us
+  paired A-B 212.540us; B wins 75/75
+reuse 512 112 A=6137.760us B=5884.820us C=5853.680us
+  paired A-B 254.060us; B wins 75/75
+reuse 512 128 A=7016.860us B=6721.920us C=6691.240us
+  paired A-B 298.160us; B wins 75/75
+reuse 512 160 A=8773.360us B=8389.760us C=8363.300us
+  paired A-B 395.761us; B wins 75/75
+reuse 512 256 A=14213.880us B=13417.540us C=13387.360us
+  paired A-B 808.320us; B wins 75/75

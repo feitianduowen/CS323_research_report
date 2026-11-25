@@ -1,0 +1,10 @@
+name, driver_version, compute_cap
+NVIDIA H200, 610.57.04, 9.0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+ec83417ca70b5c08521362129baa729731a1ec999910a8c713bd4f24a7ff02b4  layout-graph/graph.cu
+951a5099e262599483bc787c528d3f7348f2b7b8c4c9307d025470e3069837e4  nz/bench.cu
+44d53e9f9a3e5aff3738a11c15ea4b4817d08a586addecaf21ac0977d651c40c  layout-graph/rewrite.py

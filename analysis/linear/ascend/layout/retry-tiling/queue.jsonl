@@ -1,0 +1,3 @@
+{"time": "2026-11-25T18:29:37+0800", "event": "waiting_for_lock", "mode": "exclusive", "estimated_seconds": 120, "job_name": "Q0_CS323_Matmul_ND_NZ_Tiling"}
+{"time": "2026-11-25T18:35:53+0800", "event": "starting", "attempt": 1, "command": ["bash", "job.sh"], "mode": "exclusive", "estimated_seconds": 120, "job_name": "Q0_CS323_Matmul_ND_NZ_Tiling"}
+{"time": "2026-11-25T18:36:33+0800", "event": "completed", "attempt": 1, "returncode": 0, "mode": "exclusive", "estimated_seconds": 120, "job_name": "Q0_CS323_Matmul_ND_NZ_Tiling"}
