@@ -1,0 +1,25 @@
+
+;; Function example (example, funcdef_no=0, decl_uid=2147, cgraph_uid=1, symbol_order=0)
+
+;; 1 loops found
+;;
+;; Loop 0
+;;  header 0, latch 1
+;;  depth 0, outer -1
+;;  nodes: 0 1 2
+;; 2 succs { 1 }
+unsigned int example (unsigned int x, unsigned int flag, unsigned int * p, unsigned int * q)
+{
+  unsigned int b;
+  unsigned int a;
+  unsigned int _5;
+
+  <bb 2> :
+  a_3 = x_1(D) + flag_2(D);
+  b_4 = x_1(D) + flag_2(D);
+  _5 = a_3 ^ b_4;
+  return _5;
+
+}
+
+

@@ -1,0 +1,14 @@
+
+;; Function example (null)
+;; enabled by -tree-original
+
+
+{
+  unsigned int a = x + flag;
+  unsigned int b = x + flag;
+
+    unsigned int a = x + flag;
+    unsigned int b = x + flag;
+  return a ^ b;
+}
+

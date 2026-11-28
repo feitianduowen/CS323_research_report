@@ -1,0 +1,17 @@
+
+;; Function example (example, funcdef_no=0, decl_uid=2147, cgraph_uid=1, symbol_order=0)
+
+Function found to be nothrow: example
+unsigned int example (unsigned int x, unsigned int flag, unsigned int * restrict p, unsigned int * restrict q)
+{
+  unsigned int _6;
+
+  <bb 2> :
+  *p_2(D) = 3;
+  *q_4(D) = 7;
+  _6 = *p_2(D);
+  return _6;
+
+}
+
+

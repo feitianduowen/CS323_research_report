@@ -1,0 +1,17 @@
+--- 01_ssa.ll
++++ 02_sccp.ll
+@@ -1,4 +1,4 @@
+-; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.ll'
++; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.ll'
+ source_filename = "/mnt/d/comp_sci/CS323/report/code/ssa/cases/02_phi_different.c"
+ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+ target triple = "x86_64-pc-linux-gnu"
+@@ -17,7 +17,7 @@
+ 
+ if.end:                                           ; preds = %if.else, %if.then
+   %b.0 = phi i32 [ 7, %if.then ], [ 9, %if.else ]
+-  %mul = mul i32 %b.0, 2
++  %mul = mul nuw nsw i32 %b.0, 2
+   ret i32 %mul
+ }
+ 

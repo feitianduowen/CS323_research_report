@@ -1,0 +1,32 @@
+39 ccp "Copies propagated" "example" 1
+39 ccp "Statements deleted" "example" 3
+44 fre "RPO blocks" "example" 4
+44 fre "RPO iterations == 10" "example" 1
+44 fre "RPO num values == 6" "example" 1
+44 fre "RPO blocks visited" "example" 4
+44 fre "RPO blocks executable" "example" 4
+44 fre "RPO block visited times == 1" "example" 4
+44 fre "RPO num avail == 5" "example" 1
+44 fre "RPO num lattice == 6" "example" 1
+58 release_ssa "SSA names released" "example" 3
+58 release_ssa "SSA name holes removed" "example" 3
+117 fre "RPO blocks" "example" 4
+117 fre "RPO iterations == 10" "example" 1
+117 fre "RPO num values == 6" "example" 1
+117 fre "RPO blocks visited" "example" 4
+117 fre "RPO blocks executable" "example" 4
+117 fre "RPO block visited times == 1" "example" 4
+117 fre "RPO num avail == 5" "example" 1
+117 fre "RPO num lattice == 6" "example" 1
+131 ch "RPO blocks" "example" 2
+131 ch "RPO num values == 4" "example" 1
+131 ch "RPO iterations == 10" "example" 1
+131 ch "Incremental SSA update" "example" 1
+131 ch "RPO blocks visited" "example" 2
+131 ch "RPO blocks executable" "example" 2
+131 ch "RPO block visited times == 1" "example" 2
+131 ch "RPO num avail == 0" "example" 1
+131 ch "RPO num lattice == 4" "example" 1
+131 ch "Eliminated" "example" 2
+157 loopinit "Incremental SSA update" "example" 1
+292 combine "two-insn combine" "example" 2

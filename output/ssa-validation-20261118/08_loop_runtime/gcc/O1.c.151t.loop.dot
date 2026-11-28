@@ -1,0 +1,69 @@
+digraph "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O1.c.151t.loop" {
+overlap=false;
+subgraph "cluster_example" {
+	style="dashed";
+	color="black";
+	label="example ()";
+	subgraph cluster_0_1 {
+	style="filled";
+	color="darkgreen";
+	fillcolor="grey88";
+	label="loop 1";
+	labeljust=l;
+	penwidth=2;
+	fn_0_basic_block_3 [shape=record,style=filled,fillcolor=lightgrey,label="{COUNT:955630225\<bb\ 3\>:\l\
+|#\ sum_10\ =\ PHI\ \<sum_6(6),\ 0(5)\>\l\
+|#\ i_12\ =\ PHI\ \<i_7(6),\ 0(5)\>\l\
+|sum_6\ =\ sum_10\ +\ i_12;\l\
+|i_7\ =\ i_12\ +\ 1;\l\
+|if\ (n_4\ \>\ i_7)\l\
+\ \ goto\ \<bb\ 6\>;\ [89.00%]\l\
+else\l\
+\ \ goto\ \<bb\ 8\>;\ [11.00%]\l\
+}"];
+
+	fn_0_basic_block_6 [shape=record,style=filled,fillcolor=lightgrey,label="{COUNT:850510901\<bb\ 6\>:\l\
+goto\ \<bb\ 3\>;\ [100.00%]\l\
+}"];
+
+	}
+	fn_0_basic_block_0 [shape=Mdiamond,style=filled,fillcolor=white,label="ENTRY"];
+
+	fn_0_basic_block_1 [shape=Mdiamond,style=filled,fillcolor=white,label="EXIT"];
+
+	fn_0_basic_block_2 [shape=record,style=filled,fillcolor=lightgrey,label="{COUNT:118111600\<bb\ 2\>:\l\
+|n_4\ =\ x_3(D)\ &\ 15;\l\
+|if\ (n_4\ !=\ 0)\l\
+\ \ goto\ \<bb\ 5\>;\ [89.00%]\l\
+else\l\
+\ \ goto\ \<bb\ 7\>;\ [11.00%]\l\
+}"];
+
+	fn_0_basic_block_5 [shape=record,style=filled,fillcolor=lightgrey,label="{COUNT:105119324\<bb\ 5\>:\l\
+}"];
+
+	fn_0_basic_block_8 [shape=record,style=filled,fillcolor=lightgrey,label="{COUNT:105119324\<bb\ 8\>:\l\
+goto\ \<bb\ 4\>;\ [100.00%]\l\
+}"];
+
+	fn_0_basic_block_7 [shape=record,style=filled,fillcolor=lightgrey,label="{COUNT:12992276\<bb\ 7\>:\l\
+}"];
+
+	fn_0_basic_block_4 [shape=record,style=filled,fillcolor=lightgrey,label="{COUNT:118111600\<bb\ 4\>:\l\
+|#\ sum_11\ =\ PHI\ \<sum_6(8),\ 0(7)\>\l\
+|return\ sum_11;\l\
+}"];
+
+	fn_0_basic_block_0:s -> fn_0_basic_block_2:n [style="solid,bold",color=black,weight=100,constraint=true,label="[100%]"];
+	fn_0_basic_block_2:s -> fn_0_basic_block_5:n [style="solid,bold",color=forestgreen,weight=10,constraint=true,label="[89%]"];
+	fn_0_basic_block_2:s -> fn_0_basic_block_7:n [style="solid,bold",color=darkorange,weight=10,constraint=true,label="[11%]"];
+	fn_0_basic_block_5:s -> fn_0_basic_block_3:n [style="solid,bold",color=black,weight=100,constraint=true,label="[100%]"];
+	fn_0_basic_block_3:s -> fn_0_basic_block_6:n [style="solid,bold",color=forestgreen,weight=10,constraint=true,label="[89%]"];
+	fn_0_basic_block_3:s -> fn_0_basic_block_8:n [style="solid,bold",color=darkorange,weight=10,constraint=true,label="[11%]"];
+	fn_0_basic_block_8:s -> fn_0_basic_block_4:n [style="solid,bold",color=black,weight=100,constraint=true,label="[100%]"];
+	fn_0_basic_block_6:s -> fn_0_basic_block_3:n [style="dotted,bold",color=blue,weight=10,constraint=false,label="[100%]"];
+	fn_0_basic_block_7:s -> fn_0_basic_block_4:n [style="solid,bold",color=black,weight=100,constraint=true,label="[100%]"];
+	fn_0_basic_block_4:s -> fn_0_basic_block_1:n [style="solid,bold",color=black,weight=10,constraint=true,label="[100%]"];
+	fn_0_basic_block_0:s -> fn_0_basic_block_1:n [style="invis",constraint=true];
+}
+}

@@ -1,0 +1,24 @@
+
+;; Function example (null)
+;; enabled by -tree-original
+
+
+{
+  unsigned int sum = 0;
+
+    unsigned int sum = 0;
+  {
+    unsigned int i = 0;
+
+        unsigned int i = 0;
+    goto <D.2154>;
+    <D.2153>:;
+    sum = sum + i;
+     ++i;
+    <D.2154>:;
+    if (i <= 3) goto <D.2153>; else goto <D.2151>;
+    <D.2151>:;
+  }
+  return sum;
+}
+

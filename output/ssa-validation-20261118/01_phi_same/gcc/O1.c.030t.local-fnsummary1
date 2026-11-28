@@ -1,0 +1,46 @@
+
+;; Function example (example, funcdef_no=0, decl_uid=2147, cgraph_uid=1, symbol_order=0)
+
+
+Analyzing function body size: example/0
+
+IPA function summary for example/0 inlinable
+  global time:     5.000000
+  self size:       6
+  global size:     0
+  min size:       0
+  self stack:      0
+  global stack:    0
+    size:0.000000, time:0.000000
+    size:3.000000, time:2.000000,  executed if:(not inlined)
+    size:3.000000, time:3.000000,  nonconst if:(op1 changed)
+  calls:
+
+unsigned int example (unsigned int x, unsigned int flag, unsigned int * p, unsigned int * q)
+{
+  unsigned int b;
+  unsigned int a;
+  unsigned int _6;
+
+  <bb 2> :
+  a_2 = 3;
+  if (flag_3(D) != 0)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  b_5 = a_2 + 4;
+  goto <bb 5>; [INV]
+
+  <bb 4> :
+  b_4 = 7;
+
+  <bb 5> :
+  # b_1 = PHI <b_5(3), b_4(4)>
+  _6 = b_1 * 2;
+  return _6;
+
+}
+
+

@@ -1,0 +1,8 @@
+--- 01_ssa.ll
++++ 02_sccp.ll
+@@ -1,4 +1,4 @@
+-; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.ll'
++; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.ll'
+ source_filename = "/mnt/d/comp_sci/CS323/report/code/ssa/cases/09_memory_alias.c"
+ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+ target triple = "x86_64-pc-linux-gnu"

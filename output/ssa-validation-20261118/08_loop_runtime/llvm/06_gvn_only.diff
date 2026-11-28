@@ -1,0 +1,29 @@
+--- 01_ssa.ll
++++ 06_gvn_only.ll
+@@ -1,4 +1,4 @@
+-; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.ll'
++; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.ll'
+ source_filename = "/mnt/d/comp_sci/CS323/report/code/ssa/cases/08_loop_runtime.c"
+ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+ target triple = "x86_64-pc-linux-gnu"
+@@ -9,17 +9,14 @@
+   %and = and i32 %x, 15
+   br label %for.cond
+ 
+-for.cond:                                         ; preds = %for.inc, %entry
+-  %sum.0 = phi i32 [ 0, %entry ], [ %add, %for.inc ]
+-  %i.0 = phi i32 [ 0, %entry ], [ %inc, %for.inc ]
++for.cond:                                         ; preds = %for.body, %entry
++  %sum.0 = phi i32 [ 0, %entry ], [ %add, %for.body ]
++  %i.0 = phi i32 [ 0, %entry ], [ %inc, %for.body ]
+   %cmp = icmp ult i32 %i.0, %and
+   br i1 %cmp, label %for.body, label %for.end
+ 
+ for.body:                                         ; preds = %for.cond
+   %add = add i32 %sum.0, %i.0
+-  br label %for.inc
+-
+-for.inc:                                          ; preds = %for.body
+   %inc = add i32 %i.0, 1
+   br label %for.cond, !llvm.loop !6
+ 

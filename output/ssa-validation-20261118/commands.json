@@ -1,0 +1,4827 @@
+[
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/01_phi_same.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=1",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/01_phi_same.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=1",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/01_phi_same.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/01_phi_same.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/02_phi_different.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/02_phi_different.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/02_phi_different.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/02_phi_different.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/02_phi_different/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/03_known_edge.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=3",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/03_known_edge.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=3",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/03_known_edge.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/03_known_edge.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/03_known_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/04_unknown_edge.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=4",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/04_unknown_edge.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=4",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/04_unknown_edge.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/04_unknown_edge.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/04_unknown_edge/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/05_dead_chain.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=5",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/05_dead_chain.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=5",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/05_dead_chain.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/05_dead_chain.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/05_dead_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/06_live_chain.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=6",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/06_live_chain.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=6",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/06_live_chain.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/06_live_chain.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/07_loop_fixed.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=7",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/07_loop_fixed.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=7",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/07_loop_fixed.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/07_loop_fixed.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/07_loop_fixed/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/08_loop_runtime.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=8",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/08_loop_runtime.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=8",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/08_loop_runtime.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/08_loop_runtime.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/08_loop_runtime/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/09_memory_alias.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=9",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=print<memoryssa>",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/09_memory_alias.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=9",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/09_memory_alias.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/09_memory_alias.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/09_memory_alias/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/10_memory_restrict.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=10",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=print<memoryssa>",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/10_memory_restrict.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=10",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/10_memory_restrict.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/10_memory_restrict.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/10_memory_restrict/gcc"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-Xclang",
+      "-disable-O0-optnone",
+      "-fno-discard-value-names",
+      "-S",
+      "-emit-llvm",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/11_redundant.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-passes=verify",
+      "-disable-output",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/00_raw.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=mem2reg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=sccp",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/02_sccp.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=simplifycfg",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/03_cfg.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/04_final.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/05_adce_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=gvn",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/06_gvn_only.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/opt",
+      "-S",
+      "-verify-each",
+      "-passes=instcombine,gvn,adce",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/07_memory.ll"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/00_raw.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/00_raw.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=11",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/00_raw.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/00_raw.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/01_ssa.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/02_sccp.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/02_sccp.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/02_sccp.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/02_sccp.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/03_cfg.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/03_cfg.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/03_cfg.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/03_cfg.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/04_final.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/04_final.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/04_final.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/04_final.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/05_adce_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/05_adce_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/05_adce_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/05_adce_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/06_gvn_only.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/06_gvn_only.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/06_gvn_only.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/06_gvn_only.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/07_memory.ll",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/07_memory.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/lib/llvm-18/bin/clang",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/07_memory.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm/07_memory.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/llvm"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/11_redundant.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O0.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O0",
+      "-DCASE_ID=11",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/test_driver.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/driver.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O0.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O0.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O1",
+      "-fdump-tree-all",
+      "-fdump-tree-all-graph",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/11_redundant.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O1.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O1.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O1.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/comp_sci/CS323/report/code/ssa/cases/11_redundant.c",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O2.o"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/driver.o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O2.o",
+      "-o",
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  },
+  {
+    "argv": [
+      "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc/O2.bin"
+    ],
+    "cwd": "/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/11_redundant/gcc"
+  }
+]

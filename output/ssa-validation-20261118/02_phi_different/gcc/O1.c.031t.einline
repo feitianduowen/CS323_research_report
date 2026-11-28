@@ -1,0 +1,30 @@
+
+;; Function example (example, funcdef_no=0, decl_uid=2147, cgraph_uid=1, symbol_order=0)
+
+Iterations: 0
+unsigned int example (unsigned int x, unsigned int flag, unsigned int * p, unsigned int * q)
+{
+  unsigned int b;
+  unsigned int _5;
+
+  <bb 2> :
+  if (flag_2(D) != 0)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  b_4 = 7;
+  goto <bb 5>; [INV]
+
+  <bb 4> :
+  b_3 = 9;
+
+  <bb 5> :
+  # b_1 = PHI <b_4(3), b_3(4)>
+  _5 = b_1 * 2;
+  return _5;
+
+}
+
+

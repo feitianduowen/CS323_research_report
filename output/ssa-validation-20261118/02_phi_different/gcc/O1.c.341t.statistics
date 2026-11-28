@@ -1,0 +1,20 @@
+39 ccp "Statements deleted" "example" 2
+44 fre "RPO blocks" "example" 3
+44 fre "RPO iterations == 10" "example" 1
+44 fre "RPO blocks visited" "example" 3
+44 fre "RPO num avail == 2" "example" 1
+44 fre "RPO blocks executable" "example" 3
+44 fre "RPO block visited times == 1" "example" 3
+44 fre "RPO num values == 3" "example" 1
+44 fre "RPO num lattice == 3" "example" 1
+58 release_ssa "SSA names released" "example" 2
+58 release_ssa "SSA name holes removed" "example" 2
+117 fre "RPO blocks" "example" 3
+117 fre "RPO iterations == 10" "example" 1
+117 fre "RPO blocks visited" "example" 3
+117 fre "RPO num avail == 2" "example" 1
+117 fre "RPO blocks executable" "example" 3
+117 fre "RPO block visited times == 1" "example" 3
+117 fre "RPO num values == 3" "example" 1
+117 fre "RPO num lattice == 3" "example" 1
+292 combine "two-insn combine" "example" 1

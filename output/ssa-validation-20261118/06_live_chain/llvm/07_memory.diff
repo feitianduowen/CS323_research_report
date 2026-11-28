@@ -1,0 +1,19 @@
+--- 01_ssa.ll
++++ 07_memory.ll
+@@ -1,4 +1,4 @@
+-; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/00_raw.ll'
++; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/06_live_chain/llvm/01_ssa.ll'
+ source_filename = "/mnt/d/comp_sci/CS323/report/code/ssa/cases/06_live_chain.c"
+ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+ target triple = "x86_64-pc-linux-gnu"
+@@ -6,8 +6,8 @@
+ ; Function Attrs: noinline nounwind uwtable
+ define dso_local i32 @example(i32 noundef %x, i32 noundef %flag, ptr noundef %p, ptr noundef %q) #0 {
+ entry:
+-  %add = add i32 %x, 3
+-  %mul = mul i32 %add, 7
++  %0 = mul i32 %x, 7
++  %mul = add i32 %0, 21
+   %xor = xor i32 %mul, %flag
+   ret i32 %xor
+ }

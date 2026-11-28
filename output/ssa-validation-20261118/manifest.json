@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "backend": "all",
+  "versions": {
+    "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n",
+    "opt": "Ubuntu LLVM version 18.1.3\n  Optimized build.\n  Default target: x86_64-pc-linux-gnu\n  Host CPU: alderlake\n",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "tools": {
+    "clang": "/usr/lib/llvm-18/bin/clang",
+    "opt": "/usr/lib/llvm-18/bin/opt",
+    "gcc": "/usr/bin/x86_64-linux-gnu-gcc-13"
+  },
+  "utc": "2026-11-18T03:07:49.282379+00:00",
+  "stages": [
+    [
+      "01_ssa",
+      "00_raw",
+      "mem2reg"
+    ],
+    [
+      "02_sccp",
+      "01_ssa",
+      "sccp"
+    ],
+    [
+      "03_cfg",
+      "02_sccp",
+      "simplifycfg"
+    ],
+    [
+      "04_final",
+      "03_cfg",
+      "adce"
+    ],
+    [
+      "05_adce_only",
+      "01_ssa",
+      "adce"
+    ],
+    [
+      "06_gvn_only",
+      "01_ssa",
+      "gvn"
+    ],
+    [
+      "07_memory",
+      "01_ssa",
+      "instcombine,gvn,adce"
+    ]
+  ],
+  "cases": [
+    "01_phi_same",
+    "02_phi_different",
+    "03_known_edge",
+    "04_unknown_edge",
+    "05_dead_chain",
+    "06_live_chain",
+    "07_loop_fixed",
+    "08_loop_runtime",
+    "09_memory_alias",
+    "10_memory_restrict",
+    "11_redundant"
+  ],
+  "sha256": {
+    "cases/01_phi_same.c": "055bca9079063bf099f16b96d3c4f38c8acbc69a83890d2e80984de455f21967",
+    "cases/02_phi_different.c": "a4d9ad6d80efbf7dc5d3277e8c9f142c98b64a863dcc1265786951cee7d0e0f0",
+    "cases/03_known_edge.c": "f4612fd3246a26e55fd79c49fd60f8352dead7093102694b7b65e59ae0182490",
+    "cases/04_unknown_edge.c": "a4dae85e8f4984253557470e19fb29eba407e92dc95910f3ae7e7b766f4598c4",
+    "cases/05_dead_chain.c": "0000e726629eb8147269aa24fe0fd0d4f03f711b780f74cd6cba62c5d68e7aba",
+    "cases/06_live_chain.c": "1efabffc3f736d98c1e8dc59da5f01a358cc97d5af213142a83920b9a37e6efa",
+    "cases/07_loop_fixed.c": "194dc321f3f18988bf6abe007609adcf25220f5920107b61a50af15e018beff4",
+    "cases/08_loop_runtime.c": "f85375d86de7d9013fc6aec62a1031f5f9f0d227ba0637ecc262a06b2c5c5f16",
+    "cases/09_memory_alias.c": "e45e0857b0822f9e6dfe6327a4251f4b37ac3588d0cb8ff5d3b4c72da9b192e3",
+    "cases/10_memory_restrict.c": "098cc2a75d47d0a7f58ffb0d48a2ad623a420c908dc09f4f3d74f858f71be2e1",
+    "cases/11_redundant.c": "6cbceea302e5a1ccf8a24aa12074fe3c4259c57d3e7cb69899252dcaccb7c40b",
+    "test_driver.c": "3dea32371e61c040773650baeff0986a93dfe5a1571c7e7d6faafcccae1d9ff2",
+    "run.py": "378eb54703677250115012b2125f98d416d0c5d3d349ead133705ae9c9895da4"
+  }
+}

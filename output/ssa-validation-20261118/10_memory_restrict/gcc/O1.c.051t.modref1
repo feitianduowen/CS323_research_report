@@ -1,0 +1,46 @@
+
+;; Function example (example, funcdef_no=0, decl_uid=2147, cgraph_uid=1, symbol_order=0)
+
+
+
+modref analyzing 'example/0' (ipa=0)
+Analyzing flags of ssa name: p_2(D)
+  Analyzing stmt: *p_2(D) = 3;
+  current flags of p_2(D) no_indirect_clobber no_direct_escape no_indirect_escape not_returned_directly not_returned_indirectly no_direct_read no_indirect_read
+flags of ssa name p_2(D) no_indirect_clobber no_direct_escape no_indirect_escape not_returned_directly not_returned_indirectly no_direct_read no_indirect_read
+Analyzing flags of ssa name: q_4(D)
+  Analyzing stmt: *q_4(D) = 7;
+  current flags of q_4(D) no_indirect_clobber no_direct_escape no_indirect_escape not_returned_directly not_returned_indirectly no_direct_read no_indirect_read
+flags of ssa name q_4(D) no_indirect_clobber no_direct_escape no_indirect_escape not_returned_directly not_returned_indirectly no_direct_read no_indirect_read
+Always executed bbbs (assuming return or EH): 2
+ - Analyzing store: *p_2(D)
+   - Recording base_set=0 ref_set=0  Parm 2 param offset:0 offset:0 size:32 max_size:32
+   - Recording kill
+ - Analyzing store: *q_4(D)
+   - Recording base_set=0 ref_set=0  Parm 3 param offset:0 offset:0 size:32 max_size:32
+   - Recording kill
+ - modref done with result: tracked.
+  loads:
+  stores:
+      Base 0: alias set 0
+        Ref 0: alias set 0
+          access: Parm 2 param offset:0 offset:0 size:32 max_size:32
+          access: Parm 3 param offset:0 offset:0 size:32 max_size:32
+  kills:
+     Parm 2 param offset:0 offset:0 size:32 max_size:32
+     Parm 3 param offset:0 offset:0 size:32 max_size:32
+  Try dse
+  parm 0 flags: unused
+  parm 1 flags: unused
+  parm 2 flags: no_indirect_clobber no_direct_escape no_indirect_escape not_returned_directly not_returned_indirectly no_direct_read no_indirect_read
+  parm 3 flags: no_indirect_clobber no_direct_escape no_indirect_escape not_returned_directly not_returned_indirectly no_direct_read no_indirect_read
+unsigned int example (unsigned int x, unsigned int flag, unsigned int * restrict p, unsigned int * restrict q)
+{
+  <bb 2> [local count: 1073741824]:
+  *p_2(D) = 3;
+  *q_4(D) = 7;
+  return 3;
+
+}
+
+

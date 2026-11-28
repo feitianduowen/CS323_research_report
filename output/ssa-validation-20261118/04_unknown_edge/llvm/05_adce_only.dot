@@ -1,0 +1,17 @@
+digraph cfg {
+  "entry";
+  "if.then";
+  "if.else";
+  "if.end";
+  "if.then1";
+  "if.else2";
+  "if.end3";
+  "entry" -> "if.then";
+  "entry" -> "if.else";
+  "if.then" -> "if.end";
+  "if.else" -> "if.end";
+  "if.end" -> "if.then1";
+  "if.end" -> "if.else2";
+  "if.then1" -> "if.end3";
+  "if.else2" -> "if.end3";
+}

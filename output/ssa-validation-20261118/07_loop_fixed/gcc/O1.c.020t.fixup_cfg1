@@ -1,0 +1,31 @@
+
+;; Function example (example, funcdef_no=0, decl_uid=2147, cgraph_uid=1, symbol_order=0)
+
+unsigned int example (unsigned int x, unsigned int flag, unsigned int * p, unsigned int * q)
+{
+  unsigned int i;
+  unsigned int sum;
+  unsigned int D.2156;
+
+  <bb 2> :
+  sum = 0;
+  i = 0;
+  goto <bb 4>; [INV]
+
+  <bb 3> :
+  sum = sum + i;
+  i = i + 1;
+
+  <bb 4> :
+  if (i <= 3)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 5> :
+  D.2156 = sum;
+  return D.2156;
+
+}
+
+

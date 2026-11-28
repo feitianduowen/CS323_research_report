@@ -1,0 +1,16 @@
+
+;; Function example (null)
+;; enabled by -tree-original
+
+
+{
+  unsigned int a = x + 3;
+  unsigned int b = a * 7;
+  unsigned int c = b ^ flag;
+
+    unsigned int a = x + 3;
+    unsigned int b = a * 7;
+    unsigned int c = b ^ flag;
+  return c;
+}
+

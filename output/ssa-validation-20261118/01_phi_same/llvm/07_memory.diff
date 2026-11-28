@@ -1,0 +1,32 @@
+--- 01_ssa.ll
++++ 07_memory.ll
+@@ -1,4 +1,4 @@
+-; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/00_raw.ll'
++; ModuleID = '/mnt/d/comp_sci/CS323/report/output/ssa-validation-20261118/01_phi_same/llvm/01_ssa.ll'
+ source_filename = "/mnt/d/comp_sci/CS323/report/code/ssa/cases/01_phi_same.c"
+ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+ target triple = "x86_64-pc-linux-gnu"
+@@ -6,20 +6,16 @@
+ ; Function Attrs: noinline nounwind uwtable
+ define dso_local i32 @example(i32 noundef %x, i32 noundef %flag, ptr noundef %p, ptr noundef %q) #0 {
+ entry:
+-  %tobool = icmp ne i32 %flag, 0
+-  br i1 %tobool, label %if.then, label %if.else
++  br label %if.then
+ 
+ if.then:                                          ; preds = %entry
+-  %add = add i32 3, 4
+   br label %if.end
+ 
+-if.else:                                          ; preds = %entry
++if.else:                                          ; No predecessors!
+   br label %if.end
+ 
+ if.end:                                           ; preds = %if.else, %if.then
+-  %b.0 = phi i32 [ %add, %if.then ], [ 7, %if.else ]
+-  %mul = mul i32 %b.0, 2
+-  ret i32 %mul
++  ret i32 14
+ }
+ 
+ attributes #0 = { noinline nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

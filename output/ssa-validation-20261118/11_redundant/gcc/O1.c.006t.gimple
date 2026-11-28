@@ -1,0 +1,13 @@
+unsigned int example (unsigned int x, unsigned int flag, unsigned int * p, unsigned int * q)
+{
+  unsigned int D.2152;
+  unsigned int a;
+  unsigned int b;
+
+  a = x + flag;
+  b = x + flag;
+  D.2152 = a ^ b;
+  return D.2152;
+}
+
+

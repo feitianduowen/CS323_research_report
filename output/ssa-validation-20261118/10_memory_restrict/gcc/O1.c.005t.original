@@ -1,0 +1,11 @@
+
+;; Function example (null)
+;; enabled by -tree-original
+
+
+{
+  *(unsigned int *) p = 3;
+  *(unsigned int *) q = 7;
+  return *(unsigned int *) p;
+}
+

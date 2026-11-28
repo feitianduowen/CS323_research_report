@@ -1,0 +1,30 @@
+
+;; Function example (null)
+;; enabled by -tree-original
+
+
+{
+  unsigned int a;
+  unsigned int b;
+
+    unsigned int a;
+    unsigned int b;
+  if (flag != 0)
+    {
+      a = 3;
+    }
+  else
+    {
+      a = 3;
+    }
+  if (a == 3)
+    {
+      b = 11;
+    }
+  else
+    {
+      b = x;
+    }
+  return b + 1;
+}
+
