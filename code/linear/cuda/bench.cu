@@ -143,5 +143,9 @@ int main(int argc, char** argv) {
     unsigned seed = argc > 1 ? unsigned(std::atoi(argv[1])) : 323;
     if (!trace) std::puts("seed,k,round,variant,repeats,us");
     bool controls = argc > 2 && std::strcmp(argv[2], "controls") == 0;
-    for (int k : {16,512}) run(k, seed, trace, controls);
+    if (argc > 2 && std::strcmp(argv[2], "k-sweep") == 0) {
+        for (int k : {16,64,256,512,1024,2048,4096}) run(k, seed, trace, false);
+    } else {
+        for (int k : {16,512}) run(k, seed, trace, controls);
+    }
 }

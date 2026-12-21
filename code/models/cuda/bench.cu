@@ -208,12 +208,18 @@ void run_soft(int n,unsigned seed,FILE* checks) {
 
 int main(int argc,char** argv) {
     if(argc==2 && std::string(argv[1])=="profile") {run_add(32,0,nullptr,true);return 0;}
-    if(argc!=3) return 2;
+    bool sweep=argc==4 && std::string(argv[3])=="tile-sweep";
+    if(argc!=3 && !sweep) return 2;
     unsigned seed=std::stoul(argv[1]);
     FILE* checks=std::fopen(argv[2],"w");
     require(checks!=nullptr,"Cannot open check results");
     std::fprintf(checks,"op,shape,variant,valid_elements,max_abs_error,max_row_sum_error\n");
     std::puts("op,shape,seed,round,variant,us");
+    if(sweep) {
+        for(int tiles : {32,64,128,256}) run_add(tiles,seed,checks,false);
+        std::fclose(checks);
+        return 0;
+    }
     for(int t:{1,2,32}) run_add(t,seed,checks,false);
     for(int n:{127,128,255,256}) run_soft(n,seed,checks);
     // Time the actual selector on the host, including identical loop/index/call overhead.

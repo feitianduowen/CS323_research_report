@@ -105,7 +105,8 @@ struct Run {
     }
 };
 int main(int argc,char** argv) {
-    if(argc!=3) return 2;
+    bool sweep=argc==4 && std::string(argv[3])=="tile-sweep";
+    if(argc!=3 && !sweep) return 2;
     Run r{std::atoi(argv[2]),argv[1],nullptr,stdout};
     if(r.mode=="host") {
         volatile int widths[]={127,128,255,256};
@@ -125,7 +126,11 @@ int main(int argc,char** argv) {
     ck(aclInit(nullptr)); ck(aclrtSetDevice(0)); ck(aclrtCreateStream(&r.stream));
     if(r.mode=="time") std::puts("op,shape,seed,round,variant,us");
     if(r.mode=="check") std::puts("op,shape,variant,valid_elements,max_abs_error,max_row_sum_error");
-    for(int n:{1,2,32}) r.add(n);
-    for(int n:{127,128,255,256}) r.soft(n);
+    if(sweep) {
+        for(int n:{32,64,128,256}) r.add(n);
+    } else {
+        for(int n:{1,2,32}) r.add(n);
+        for(int n:{127,128,255,256}) r.soft(n);
+    }
     ck(aclrtDestroyStream(r.stream)); ck(aclrtResetDevice(0)); ck(aclFinalize());
 }

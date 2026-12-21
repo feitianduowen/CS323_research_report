@@ -129,7 +129,7 @@ void measure(const char* op,int size,int reuse,int batches,std::mt19937& rng,Use
     }
     ck(cudaEventDestroy(a));ck(cudaEventDestroy(b));
 }
-void panels(std::mt19937& order,bool profile) {
+void panels(std::mt19937& order,bool profile,bool extended) {
     const int cells=Rows*Cols,count=cells/Period;
     Buffer nd(cells),nz(cells+64),out(count+64);
     std::vector<float> w(cells);
@@ -168,11 +168,12 @@ void panels(std::mt19937& order,bool profile) {
         }
         std::vector<int> counts={1,4,16,64};
         if(columns) counts.insert(counts.end(),{128,160,192,256,512});
+        if(extended) counts=columns ? std::vector<int>{} : std::vector<int>{256,512};
         for(int reuse:counts)
             measure(columns?"col":"row",Rows,reuse,reuse==1?8:2,order,use,[&]{pack(nd.p,nz.p,Rows,Cols);});
     }
 }
-void gemms(std::mt19937& order,bool profile) {
+void gemms(std::mt19937& order,bool profile,bool extended) {
     for(int k:{16,512}) {
         Buffer nd(k*N),nz(k*N+64),a(M*k),out(M*N+64);
         std::vector<float> w(k*N),x(M*k),ref(M*N);
@@ -195,15 +196,17 @@ void gemms(std::mt19937& order,bool profile) {
             ref[i*N+j]=float(sum);
         }
         for(bool z:{false,true}) {sentinel(out,M*N);use(z,0);verify(z?"mm_nz":"mm_nd",ref,out,k);}
-        for(int reuse:{1,4,16,64})
+        const std::vector<int> counts=extended ? std::vector<int>{256,512} : std::vector<int>{1,4,16,64};
+        for(int reuse:counts)
             measure("gemm",k,reuse,reuse==1?32:2,order,use,[&]{pack(nd.p,nz.p,k,N);});
     }
 }
 int main(int argc,char** argv) {
-    if(argc!=2)return 1;
+    bool extended=argc==3 && !std::strcmp(argv[2],"extend-reuse");
+    if(argc!=2 && !extended)return 1;
     bool profile=!std::strcmp(argv[1],"profile");
     std::mt19937 order(std::strtoul(argv[1],nullptr,10));
     std::puts("case,size,reuse,batches,round,phase,variant,sequence_us");
     std::fprintf(stderr,"case,phase_or_k,words,status\n");
-    panels(order,profile);gemms(order,profile);
+    panels(order,profile,extended);gemms(order,profile,extended);
 }

@@ -1,0 +1,13 @@
+case,size,swizzle,checked_words,status
+rowcopy,1,0,2097152,pass
+rowcopy,1,1,2097152,pass
+rowcopy,15,0,2097152,pass
+rowcopy,15,1,2097152,pass
+transpose,1,0,2097152,pass
+transpose,1,1,2097152,pass
+transpose,15,0,2097152,pass
+transpose,15,1,2097152,pass
+gemm,16,0,131072,pass
+gemm,16,1,131072,pass
+gemm,512,0,131072,pass
+gemm,512,1,131072,pass

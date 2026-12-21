@@ -1,0 +1,3 @@
+{"time": "2026-11-25T12:37:51+0800", "event": "waiting_for_lock", "mode": "exclusive", "estimated_seconds": 120, "job_name": "Q0_CS323_Add_Softmax"}
+{"time": "2026-11-25T12:49:48+0800", "event": "starting", "attempt": 1, "command": ["bash", "job.sh"], "mode": "exclusive", "estimated_seconds": 120, "job_name": "Q0_CS323_Add_Softmax"}
+{"time": "2026-11-25T12:50:26+0800", "event": "completed", "attempt": 1, "returncode": 0, "mode": "exclusive", "estimated_seconds": 120, "job_name": "Q0_CS323_Add_Softmax"}

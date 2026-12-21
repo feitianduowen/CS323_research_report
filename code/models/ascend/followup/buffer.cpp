@@ -3,6 +3,7 @@
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <random>
 #include <vector>
 extern "C" void stream_add(bool,void*,uint8_t*,uint8_t*,uint8_t*,int);
@@ -15,12 +16,14 @@ struct Device {
     ~Device(){ok(aclrtFree(p));}
 };
 int main(int argc,char** argv){
-    if(argc!=2)return 1;
+    bool sweep=argc==3 && std::strcmp(argv[2],"tile-sweep")==0;
+    if(argc!=2 && !sweep)return 1;
     int seed=std::atoi(argv[1]);std::mt19937 rng(seed);
     ok(aclInit(nullptr));ok(aclrtSetDevice(0));aclrtStream s;ok(aclrtCreateStream(&s));
     aclrtEvent a,b;ok(aclrtCreateEvent(&a));ok(aclrtCreateEvent(&b));
     std::puts("seed,tiles,round,mode,us");
-    for(int tiles:{1,2,3,32}){
+    const std::array<int,4> counts=sweep ? std::array<int,4>{32,64,128,256} : std::array<int,4>{1,2,3,32};
+    for(int tiles:counts){
         int n=256*tiles*512;
         std::vector<float>x(n),y(n),sentinel(n+64,-12345),got(sentinel);
         for(int i=0;i<n;++i){x[i]=int(rng()%255)-127;y[i]=int(rng()%255)-127;}

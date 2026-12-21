@@ -1,0 +1,2 @@
+   21   a980   1080  0 80                     PROGBITS        6    3       1e .text._Z7softmaxILb0EEvPKfPfi
+   22   ba00   1000  0 80                     PROGBITS        6    3       1f .text._Z7softmaxILb1EEvPKfPfi

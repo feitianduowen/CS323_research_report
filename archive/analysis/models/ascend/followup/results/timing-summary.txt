@@ -1,0 +1,9 @@
+buffer 1 full=12.073us, queue=11.974us
+buffer 2 full=12.436us, queue=12.201us
+buffer 3 full=13.079us, queue=12.512us
+buffer 32 full=90.632us, queue=61.420us
+soft 0 0=24.671us, 1=19.145us, 2=15.333us
+soft 127 0=24.962us, 1=25.071us, 2=25.077us
+soft 128 0=25.057us, 1=25.011us, 2=15.060us
+soft 255 0=24.546us, 1=24.562us, 2=14.691us
+soft 256 0=24.597us, 1=14.670us, 2=14.678us

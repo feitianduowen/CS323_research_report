@@ -1,0 +1,20 @@
+digraph ThreeTiles {
+    rankdir=LR;
+    node [shape=box];
+    read0 [label="MTE2: load inputs 0 (slot 0)"];
+    read1 [label="MTE2: load inputs 1 (slot 1)"];
+    read2 [label="MTE2: load inputs 2 (slot 0)"];
+    add0 [label="Vector: Add 0"];
+    add1 [label="Vector: Add 1"];
+    add2 [label="Vector: Add 2"];
+    store0 [label="MTE3: store output 0 (slot 0)"];
+    store1 [label="MTE3: store output 1 (slot 1)"];
+    store2 [label="MTE3: store output 2 (slot 0)"];
+    read0 -> add0 -> store0;
+    read1 -> add1 -> store1;
+    read2 -> add2 -> store2;
+    add0 -> read2 [label="input slot 0 released"];
+    store0 -> add2 [label="output slot 0 released"];
+    // Arrows show data and slot lifetimes; they do not assert engine overlap.
+}
+

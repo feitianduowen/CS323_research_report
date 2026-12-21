@@ -18,7 +18,7 @@ with (folder / "summary.csv").open("w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(["run", "k", "outputs", "batches", "split_us", "fused_us", "paired_speedup"])
     for run in [*seeds, "all"]:
-        for k in [16, 512]:
+        for k in sorted({key[1] for key in values}):
             for outputs in ["single", "dual"]:
                 pairs = [(values[s,k,r,outputs+"_split"], values[s,k,r,outputs+"_fused"])
                          for s in seeds if run in (s, "all") for r in range(25)]

@@ -1,0 +1,7 @@
+reuse_weight,16,8192,pass
+reuse_all_outputs,16,33554432,pass
+REUSE_PASS,16,A,256
+reuse_all_outputs,16,33554432,pass
+REUSE_PASS,16,B,256
+reuse_all_outputs,16,33554432,pass
+REUSE_PASS,16,C,256

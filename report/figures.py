@@ -52,16 +52,20 @@ def finish(fig, name):
     fig.savefig(OUT/(name+".pdf"),bbox_inches="tight",pad_inches=0.06)
     plt.close(fig)
 
-fig, axes = plt.subplots(1,3,figsize=(7.1,2.55),sharey=True,layout="constrained")
+fig, axes = plt.subplots(1,3,figsize=(7.3,2.65),sharey=True,layout="constrained")
 for ax,folder,label,color in zip(axes,folders,devices,colors):
-    for j,t in enumerate([1,2,32],1):
-        runs = model_pairs(folder,"add",t,"B","C")
-        ax.boxplot(np.ravel(runs),positions=[j],widths=.48,whis=(10,90),showfliers=False,
+    sizes = (1, 2, 32, 64, 128, 256)
+    for j, t in enumerate(sizes, 1):
+        source = Path(folder) if t < 32 else Path(folder) / "tile-sweep"
+        runs = model_pairs(source, "add", t, "B", "C")
+        ax.boxplot(np.ravel(runs),positions=[j],widths=.52,whis=(10,90),showfliers=False,
                    patch_artist=True,boxprops=dict(facecolor=color,alpha=.25),
                    medianprops=dict(color="black"),manage_ticks=False)
-        ax.scatter([j-.10,j,j+.10],[median(r) for r in runs],color=color,s=13,zorder=3)
+        ax.scatter([j-.16,j,j+.16],[median(r) for r in runs],color=color,s=8,zorder=3)
     ax.axhline(1,ls="--",lw=.9,color="#58646a")
-    ax.set_xticks([1,2,3],["1","2","32"])
+    ax.set_xticks(range(1,7),list(map(str,sizes)),fontsize=8)
+    ax.set_xlim(.45,6.55)
+    ax.set_ylim(.79,1.41)
     ax.set_title(label); ax.set_xlabel("每任务 tile 数")
 axes[0].set_ylabel("双缓冲串行耗时 / 预取耗时")
 finish(fig,"add")
@@ -118,5 +122,5 @@ for ax, (k, output) in zip(axes.flat, [(16,"single"),(16,"dual"),(512,"single"),
     ax.set_xlim(-2.2,7.25)
     ax.set_title(f"K = {k}  ·  " + ("Y" if output == "single" else "T, Y"), fontsize=10)
 for ax in axes[-1]:
-    ax.set_xlabel("延迟差（微秒）")
+    ax.set_xlabel("延迟差（μs）")
 finish(fig, "effects")

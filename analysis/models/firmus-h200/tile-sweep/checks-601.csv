@@ -1,0 +1,17 @@
+op,shape,variant,valid_elements,max_abs_error,max_row_sum_error
+add,32,direct,4194813,0,0
+add,32,A,4194813,0,0
+add,32,B,4194813,0,0
+add,32,C,4194813,0,0
+add,64,direct,8389117,0,0
+add,64,A,8389117,0,0
+add,64,B,8389117,0,0
+add,64,C,8389117,0,0
+add,128,direct,16777725,0,0
+add,128,A,16777725,0,0
+add,128,B,16777725,0,0
+add,128,C,16777725,0,0
+add,256,direct,33554941,0,0
+add,256,A,33554941,0,0
+add,256,B,33554941,0,0
+add,256,C,33554941,0,0

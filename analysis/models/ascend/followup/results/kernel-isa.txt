@@ -1,5 +1,5 @@
 
-FILE /home/developer/cs323-layout-hfwQB3/retry-tiling/model-followup/private-opp/vendors/customize/op_impl/ai_core/tbe/kernel/ascend910b/cs_soft/CsSoft_9f8d15787b9cec4a0951fe699a980751.o
+FILE /home/user/cs323-layout-hfwQB3/retry-tiling/model-followup/private-opp/vendors/customize/op_impl/ai_core/tbe/kernel/ascend910b/cs_soft/CsSoft_9f8d15787b9cec4a0951fe699a980751.o
 
 Symbol table '.symtab' contains 22 entries:
    Num:    Value          Size Type    Bind   Vis      Ndx Name
@@ -26,7 +26,7 @@ Symbol table '.symtab' contains 22 entries:
     20: 000000000000154c  1800 FUNC    GLOBAL DEFAULT    1 CsSoft_9f8d15787b9cec4a0951fe699a980751_3
     21: 000000000000000c     4 OBJECT  WEAK   DEFAULT    6 CsSoft_9f8d15787b9cec4a0951fe699a980751_3__
 
-/home/developer/cs323-layout-hfwQB3/retry-tiling/model-followup/private-opp/vendors/customize/op_impl/ai_core/tbe/kernel/ascend910b/cs_soft/CsSoft_9f8d15787b9cec4a0951fe699a980751.o:	file format elf64-hiipu
+/home/user/cs323-layout-hfwQB3/retry-tiling/model-followup/private-opp/vendors/customize/op_impl/ai_core/tbe/kernel/ascend910b/cs_soft/CsSoft_9f8d15787b9cec4a0951fe699a980751.o:	file format elf64-hiipu
 
 Disassembly of section .text:
 

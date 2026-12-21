@@ -1,0 +1,42 @@
+case=16 expose_nd=0
+before: w = add(u.nd, v.nd); y = consume(w); return y
+A 4.74200 us: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y
+B 6.69800 us: w.nd = add(u.nd, v.nd); w.nz = convert(w.nd); y = consume(w.nz); return y
+C 4.72400 us: w.nz = add(u.nd, v.nd); y = consume(w.nz); return y
+selected C: w.nz = add(u.nd, v.nd); y = consume(w.nz); return y
+
+case=16 expose_nd=1
+before: w = add(u.nd, v.nd); y = consume(w); return y, w.nd
+A 4.73400 us: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y, w.nd
+B 6.71000 us: w.nd = add(u.nd, v.nd); w.nz = convert(w.nd); y = consume(w.nz); return y, w.nd
+C 4.93600 us: w.nd,nz = add(u.nd, v.nd); y = consume(w.nz); return y, w.nd
+selected A: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y, w.nd
+
+case=512 expose_nd=0
+before: w = add(u.nd, v.nd); y = consume(w); return y
+A 24.21800 us: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y
+B 26.61600 us: w.nd = add(u.nd, v.nd); w.nz = convert(w.nd); y = consume(w.nz); return y
+C 24.17600 us: w.nz = add(u.nd, v.nd); y = consume(w.nz); return y
+selected C: w.nz = add(u.nd, v.nd); y = consume(w.nz); return y
+
+case=512 expose_nd=1
+before: w = add(u.nd, v.nd); y = consume(w); return y, w.nd
+A 24.21600 us: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y, w.nd
+B 26.61800 us: w.nd = add(u.nd, v.nd); w.nz = convert(w.nd); y = consume(w.nz); return y, w.nd
+C 24.53200 us: w.nd,nz = add(u.nd, v.nd); y = consume(w.nz); return y, w.nd
+selected A: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y, w.nd
+
+case=8192 expose_nd=0
+before: w = add(u.nd, v.nd); y = consume(w); return y
+A 121.53800 us: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y
+B 193.65001 us: w.nd = add(u.nd, v.nd); w.nz = convert(w.nd); y = consume(w.nz); return y
+C 104.31600 us: w.nz = add(u.nd, v.nd); y = consume(w.nz); return y
+selected C: w.nz = add(u.nd, v.nd); y = consume(w.nz); return y
+
+case=8192 expose_nd=1
+before: w = add(u.nd, v.nd); y = consume(w); return y, w.nd
+A 121.50200 us: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y, w.nd
+B 193.71000 us: w.nd = add(u.nd, v.nd); w.nz = convert(w.nd); y = consume(w.nz); return y, w.nd
+C 160.23600 us: w.nd,nz = add(u.nd, v.nd); y = consume(w.nz); return y, w.nd
+selected A: w.nd = add(u.nd, v.nd); y = consume(w.nd); return y, w.nd
+

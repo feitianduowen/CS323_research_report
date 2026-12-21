@@ -1,0 +1,17 @@
+digraph fx_precompile_return_ty {
+rankdir=TB;
+x [label="{name=%x|op_code=placeholder\n|target=x\n|num_users=1\n}", shape=record, fillcolor="AliceBlue", style="filled,rounded", fontcolor="#000000"];
+w [label="{name=%w|op_code=placeholder\n|target=w\n|num_users=1\n}", shape=record, fillcolor="AliceBlue", style="filled,rounded", fontcolor="#000000"];
+bias [label="{name=%bias|op_code=placeholder\n|target=bias\n|num_users=1\n}", shape=record, fillcolor="AliceBlue", style="filled,rounded", fontcolor="#000000"];
+matmul [label="{name=%matmul|op_code=call_function\n|target=_operator.matmul\n|num_users=2\n}", shape=record, fillcolor=Khaki1, style="filled,rounded", fontcolor="#000000"];
+add [label="{name=%add|op_code=call_function\n|target=_operator.add\n|num_users=1\n}", shape=record, fillcolor=Wheat1, style="filled,rounded", fontcolor="#000000"];
+relu [label="{name=%relu|op_code=call_method\n|target=relu\n|num_users=1\n}", shape=record, fillcolor=PeachPuff1, style="filled,rounded", fontcolor="#000000"];
+output [label="{name=%output|op_code=output\n|target=output\n|num_users=0\n}", shape=record, fillcolor=PowderBlue, style="filled,rounded", fontcolor="#000000"];
+x -> matmul;
+w -> matmul;
+bias -> add;
+matmul -> add;
+matmul -> output;
+add -> relu;
+relu -> output;
+}

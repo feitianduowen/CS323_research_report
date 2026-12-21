@@ -53,11 +53,14 @@ void run(int k, int seed, aclrtStream stream, bool trace) {
         }
         std::fprintf(stderr,"PASS,%d,%s,%s,%zu\n",k,names[p],name,out.size());
     };
-    for (int i=0; i<M; ++i) for (int j=0; j<N; ++j) {
-        double sum=0;
-        for (int r=0; r<k; ++r) sum+=double(xh[i*k+r])*wh[r*N+j];
-        tref[i*N+j]=float(sum);
-        yref[i*N+j]=float(std::max(0.,sum+bh[j]));
+    for (int i=0; i<M; ++i) {
+        std::array<double,N> sums{};
+        for (int r=0; r<k; ++r) for (int j=0; j<N; ++j)
+            sums[j]+=double(xh[i*k+r])*wh[r*N+j];
+        for (int j=0; j<N; ++j) {
+            tref[i*N+j]=float(sums[j]);
+            yref[i*N+j]=float(std::max(0.,sums[j]+bh[j]));
+        }
     }
     for (int p=0; p<4; ++p) {
         check(aclrtMemset(t,bytes,255,bytes));
@@ -103,7 +106,11 @@ int main(int argc,char** argv) {
     aclrtStream stream;
     check(aclrtCreateStream(&stream));
     std::puts("seed,k,round,variant,repeats,us");
-    for (int k:{16,512}) run(k,seed,stream,trace);
+    if (argc>2 && std::strcmp(argv[2],"k-sweep")==0) {
+        for (int k:{16,64,256,512,1024,2048,4096}) run(k,seed,stream,trace);
+    } else {
+        for (int k:{16,512}) run(k,seed,stream,trace);
+    }
     check(aclrtDestroyStream(stream));
     check(aclrtResetDevice(0));
     check(aclFinalize());

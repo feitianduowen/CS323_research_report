@@ -1,100 +1,146 @@
 % !TeX program = xelatex
 \documentclass[acmsmall,nonacm,screen]{acmart}
 \usepackage{xeCJK}
+\usepackage{newunicodechar}
+\newunicodechar{μ}{\ensuremath{\mu}}
 \setCJKmainfont{Noto Serif CJK SC}
 \setCJKsansfont{Noto Sans CJK SC}
 \setCJKmonofont{Noto Sans Mono CJK SC}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{tabularx}
+\usepackage{float}
 \definecolor{teal}{HTML}{216E66}
 \definecolor{navy}{HTML}{304F73}
+\newcommand{\redunderline}[1]{\textcolor{red!80!black}{\underline{\textcolor{black}{#1}}}}
+\newcommand{\termhighlight}[1]{\begingroup\setlength{\fboxsep}{0.4pt}\colorbox{yellow!28}{#1}\endgroup}
+\newsavebox{\codesamplebox}
+\newenvironment{codeframe}{%
+  \par\addvspace{4pt}\noindent
+  \begin{lrbox}{\codesamplebox}%
+  \begin{minipage}{\dimexpr\linewidth-13pt\relax}\small
+}{%
+  \end{minipage}\end{lrbox}%
+  \tikz\node[draw=navy,draw opacity=.32,fill=navy,fill opacity=.055,
+    text opacity=1,rounded corners=2pt,line width=.45pt,
+    inner xsep=6pt,inner ysep=4pt]{\usebox{\codesamplebox}};%
+  \par\addvspace{4pt}%
+}
 \settopmatter{printacmref=false,printccs=false,printfolios=true}
+\makeatletter
+\g@addto@macro\@titlefont{\fontsize{19}{24}\selectfont}
+\makeatother
 \renewcommand{\abstractname}{摘要}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
 \renewcommand{\refname}{参考文献}
+\renewcommand{\contentsname}{目录}
+\setcounter{tocdepth}{2}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\src}[2]{\href{#1}{#2}}
 \newcommand{\us}{\,\ensuremath{\mu}\mathrm{s}}
 \begin{document}
-\title[CUDA 与 Ascend C 的算子调度]{从 CUDA 到 Ascend C：\\AI 算子编程模型的演进与设计权衡}
-\author{CS323 编译原理课程研究小组}
+\title[CUDA C++ 与 Ascend C 算子编程模型]{CUDA C++ 与 Ascend C 算子编程模型：\\调度表达、编译优化与实验比较}
+\author{12412639 王思宇，12412815 周子轩，1240918 胡晨宇}
 \authorsaddresses{}
-\renewcommand{\shortauthors}{CS323 编译原理课程研究小组}
+\renewcommand{\shortauthors}{王思宇、周子轩、胡晨宇}
 \begin{abstract}
-同一张量表达式可以产生数值相同、延迟差异显著的设备程序。本文在 RTX 5060 Ti、H200 与昇腾 910B3 上研究分块、同步、形状特化、融合和布局传播。固定双缓冲容量，提前搬入下一块使 H200 向量加法加速 $1.029\times$，在 RTX 上持平，在保留逐块屏障的 910B3 上为 $0.984\times$。另在 910B3 固定预取顺序，仅缩小同步范围，32 块输入的耗时由 90.63 降至 61.42 微秒。三台设备上的 Softmax 满行单内核收益均不足 1\%；910B3 通过框架为三种宽度分派专用入口，使人工混合序列每请求墙钟时间由 24.67 降至 15.33 微秒。同台 910B3 短归约融合在 Vector 路径加速 $1.199\times$，在 Cube 与 Vector 混合路径为 $0.896\times$。对于同一张动态权重窄列读取图，H200 在单消费者时由生产者直接写 NZ 可加速 $1.165\times$，增加行优先返回约束后全程 ND 最快。910B3 虽然读取 NZ 更快，写出 NZ 的代价使两种契约都以全程 ND 最快。这些结果说明，编译器需要同时考虑使用者、同步范围和整图代价。
+CUDA C++ 通常由\termhighlight{线程索引}表达并行分工，Ascend C 的向量接口则以\termhighlight{张量块}（tile）表达计算，通过队列协调搬运与消费。本文在 NVIDIA GPU 与昇腾 910B3 上对照三类算子。向量加法的\mbox{预取（prefetching）}收益随设备和每个任务处理的块数变化。在昇腾上，提前搬入下一块在短序列中略有代价，在长序列中则加快执行；固定预取顺序后，缩小同步范围还有独立收益。Softmax 的满行特化对单次内核延迟影响很小，而在人工混合宽度序列上，按逻辑行宽分派专用内核降低了整批执行的平均每请求耗时。线性层融合在昇腾的\hyperlink{term.units}{纯向量路径}上加快了短归约计算，在\hyperlink{term.units}{矩阵与向量单元}协作的路径上却增加了耗时。布局传播（layout propagation）实验表明，同样是读取窄列，在 H200 上，让\termhighlight{上游直接写出分块布局}可以加快整图；在 910B3 上，\termhighlight{上游重排}的代价超过了\termhighlight{下游读取}的收益。编译器选择调度时，既要用\redunderline{数据依赖和输出约定}（output contract）判断变换是否合法，也要把\redunderline{生产者、消费者及其间的同步}纳入代价比较。
 \end{abstract}
 \keywords{异构编译，算子调度，数据依赖，形状特化，算子融合}
 \maketitle
+\begingroup
+\small
+\hypersetup{linkcolor=navy,linktoc=all}
+\pdfbookmark[1]{目录}{report.contents}
+\makeatletter
+% The ACM class otherwise lists the contents heading inside the contents.
+\let\addcontentsline\@gobblethree
+\def\l@section{\@tocline{1}{0pt}{1pc}{2pc}{\bfseries}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\fancypagestyle{coursereport}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\sffamily\thepage}%
+  \fancyhead[R]{\small\sffamily CS323 2026 Research Report}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{coursereport}
 
 \section{研究背景与问题}
-矩阵乘的一项输出 $C_{ij}=\sum_k A_{ik}B_{kj}$ 规定了取哪些数、沿哪个维度归约。它没有规定一个线程计算几个元素、哪些输入要在片上保存、下一块输入应在何时搬入，或一个输出块能否立刻交给下游算子。后面这些决定构成\emph{调度}。两个程序即使使用同一公式和相同精度，也可能对同一个中间张量分别执行零次、一次或多次全局内存访问。调度由谁表达、编译器能从中得知什么，是 AI 算子编程模型的核心问题。
+矩阵乘公式 $C_{ij}=\sum_k A_{ik}B_{kj}$ 指定了每个输出使用哪些输入，以及沿哪个维度求和。实现这个公式还需要安排\termhighlight{\emph{调度}}：把哪些输出元素分给同一个线程，哪些输入块保存在片上，何时开始搬入下一块，以及何时把已经算好的输出块交给下游算子。例如，\redunderline{下游若能直接消费}\allowbreak\redunderline{片上的结果}，就可以\redunderline{省去中间张量的一次全局内存（global memory）写回和一次读回}。本文关注开发者如何表达这些安排，以及编译器能据此证明和实施哪些优化。
 
-同一个向量加法 $z_j=x_j+y_j$，在 CUDA C++ 中可以从线程编号推算“我负责哪几个 $j$”；在本文使用的 Ascend C 向量接口中，程序先选出“本任务负责哪段张量”，再把整段交给向量加法。表~\ref{tab:model} 对照这两种写法。两端都能分块和预取，差别在于源码中由谁表达元素分工、怎样交接片上数据\cite{cuda,ascadd}。本文以“演进”讨论手写内核、模板库和张量编译器之间优化职责的变化。
+同一个向量加法 $z_j=x_j+y_j$，在 CUDA C++ 中可以从线程编号推算“我负责哪几个 $j$”；在本文使用的 Ascend C 向量接口中，程序先选出“本任务负责哪段张量”，再把整段交给向量加法。表~\ref{tab:model} 对照这两种写法。两端都支持分块（tiling）和预取，差别在于源码中由谁表达元素分工、怎样交接片上数据\cite{cuda,ascadd}。
 
 \begin{table}[htbp]
 \caption{同一向量加法在两端怎样执行。每块数据均含 512 个 FP32 元素；表中列出本文内核的选择。}\label{tab:model}
 \small
 \begin{tabularx}{\linewidth}{@{}p{.15\linewidth}XX@{}}
-\toprule 决策 & CUDA C++（H200） & Ascend C（910B3，Vector）\\ \midrule
-并行分工 & 一个线程块有 128 个线程，每线程用一个 \code{float4} 处理相邻四项 & 一个逻辑任务按块遍历张量，每次调用 \code{Add} 指定 512 个元素\\
-输入放在哪 & 直接版本从全局内存读入寄存器；分段搬运版本在共享内存中分配槽位 & \code{GlobalTensor} 定位全局内存；\code{DataCopy} 把一段输入搬到统一缓冲区（UB）\\
+\toprule 决策 & CUDA C++（H200） & Ascend C（910B3，\hyperlink{term.units}{Vector}）\\ \midrule
+并行分工 & 每个线程块（thread block）含 128 个线程，每线程用一个 \code{float4} 处理相邻四项 & 一个逻辑任务按块遍历张量，每次调用 \code{Add} 指定 512 个元素\\
+模板/分块结构 & CUTLASS 用 \code{TileShape}、stage 和调度策略组合层级 tile \cite{cutlass} & 算子模板规定 tile、stage 和队列结构 \cite{asctpl,ascadd}\\
+运行时问题尺寸 & 启动参数及 \code{ProblemShape}/\code{Arguments} 提供实际尺寸 \cite{cutlass} & Host 传递 \hyperlink{term.data}{TilingData}，并用 \hyperlink{term.key}{TilingKey} 选择已编译版本 \cite{asctpl}\\
+输入放在哪 & 直接版本从全局内存读入寄存器；分段搬运版本在共享内存（shared memory）中分配缓冲槽（slot） & \code{GlobalTensor} 定位全局内存；\code{DataCopy} 把一段输入搬到统一缓冲区（UB）\\
 何时能用 & 预取版本中，各线程等待自己的异步拷贝完成，再读自己写入的共享内存位置 & 搬入阶段将局部张量入队，计算阶段出队使用；基础版本每轮还保留流水线屏障\\ \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{相关工作}
-TVM 是面向深度学习模型的开源编译器。它接收表示算子及其依赖的计算图，在图上合并可融合的算子，再为目标硬件搜索分块等调度方案并生成代码\cite{tvm}。例如，两个相邻算子能否共用一个中间结果，是图上的问题；由多少线程计算这个结果，是算子内部的调度问题。Triton 从块级中间表示出发选择线程映射和指令\cite{triton}；AKG 利用多面体表示进行循环分块、融合与片上存储管理\cite{akg}。CUTLASS 将矩阵乘主体和收尾计算封装为可组合的 C++ 模板\cite{cutlass}。本文用自写内核和昇腾 Matmul 接口检验这些调度选择。
+TVM 是面向深度学习模型的开源编译器。计算图用节点表示算子，用边表示算子之间的张量依赖。TVM 在图上融合算子，再为目标硬件选择分块等调度方案\cite{tvm}。Triton 从块级中间表示出发选择线程映射和指令\cite{triton}。AKG（Auto Kernel Generator，自动算子生成器）是面向 NPU 的张量编译器，用多面体表示描述循环及其依赖，据此安排分块、融合和片上存储。它把开发者手写的 Tiling 提升为编译器可以表示、约束和搜索的调度空间\cite{akg}。CUTLASS 则用 C++ 模板组合矩阵乘主体和收尾计算\cite{cutlass}。
 
 \paragraph{研究问题与编译证据}
-（1）\emph{循环调度与依赖分析。} 能否把搬入第 $i+1$ 块移到计算第 $i$ 块之前？需要证明写入的槽位已无人读取，并保证新数据在首次使用前就绪。满足这两个条件后，才比较两种顺序的耗时。
-（2）\emph{形状特化与条件消除。} 若主机端只把宽度 $N=256$ 的行交给专用入口，该入口中列号 $0\le j<256$，判断 $j<N$ 恒真。我们对照通用与专用入口的生成代码，检查哪些谓词实际消失。
-（3）\emph{融合、布局传播与活跃性。} 中间张量有哪些使用者？调用方是否还要取回行优先副本？这些条件决定能否省去写回或格式转换。实验用生成代码或执行轨迹核对实现，再用同设备配对计时判断收益。手写调度的测量只能直接说明所实现变换的效果；判定编译器自动实施了变换还需要改写前后的证据。
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{循环调度与依赖分析。} 能否在计算第 $i$ 块时搬入第 $i+1$ 块？目标槽须已空闲，下一块的搬运也须在首次读取前完成。
+\item \textbf{形状特化与条件消除。} 当主机只把宽度 $N=256$ 的行交给专用入口时，列号 $0\le j<256$ 保证 $j<N$ 恒真。对照生成代码即可检查相应谓词是否消失。
+\item \textbf{融合与活跃性。} 矩阵乘结束后，谁还要读取原始乘积？返回值决定哪些写回可以省去。
+\item \textbf{布局传播与代价。} 如果下游能读取多种格式，生产者应当写出哪一种？增加一个行优先返回值，会怎样改变选择？
+\end{enumerate}
 
 \section{编程模型：谁计算一块数据，谁负责搬运}
 \subsection{并行粒度与存储空间}
-以表~\ref{tab:model} 的加法为例。CUDA 将网格划分为线程块，块内线程按 warp 调度。下面两行展开了直接版本第 $i$ 轮的下标。三个数组均按 \code{float4} 索引，\code{tiles} 是每个线程块处理的数据块数。
+以表~\ref{tab:model} 的加法为例。CUDA 将网格划分为线程块，块内线程按 warp 调度。本实验每个线程块有 128 个线程，每个线程在一轮中处理一个含四个 FP32 元素的 \code{float4}。因此下式以 128 个 \code{float4} 为一块数据的跨度；\code{tiles} 是每个线程块处理的数据块数。
+\begin{codeframe}
 \begin{verbatim}
 int p = (blockIdx.x * tiles + i) * 128 + threadIdx.x;
 z[p] = add4(x[p], y[p]);
 \end{verbatim}
-若每个线程块处理两块数据，编号 1 的线程块在第 0 轮从标量下标 1024 开始。编号 3 的线程得到 $p=259$，对应标量下标 $1036$ 至 $1039$。
+\end{codeframe}
 
-在 Ascend C 向量版本中，\code{GetBlockIdx()} 标识逻辑任务。下面三行取自同一轮的不同阶段，省略另一输入的搬运与队列操作。\code{x} 的全局视图在初始化时已从 \code{offset} 开始，\code{a}、\code{b} 和 \code{out} 是 UB 中的局部张量。
-\begin{verbatim}
-int offset = GetBlockIdx() * count * tile;
-DataCopy(a, x[i * tile], tile);
-Add(out, a, b, tile);
-\end{verbatim}
-同取任务号 1、每任务两块、$i=0$、$\mathrm{tile}=512$，一次 \code{Add} 覆盖标量下标 1024 至 1535。上例 CUDA 线程 3 的四项就在这段之内。这里可以逐项对齐两端计算的输出；线程编号和向量指令内部的执行通道没有固定的一一映射。
+图~\ref{fig:cuda-memory-system} 标出设备全局内存所在的 GPU DRAM，以及每个流式多处理器（SM）内的共享内存和寄存器。上例的线程从全局内存加载输入，在寄存器中相加。分段搬运版本则先把输入异步拷入块内共享内存，等搬运完成后再读出计算。本实验的异步拷贝绕过 L1，目标仍是共享内存\cite{cuda}。
 
-CUDA 分段搬运版本还可将输入暂存在块内共享内存；即使一次异步搬运绕过 L1，目标仍是程序指定的共享内存\cite{cuda}。昇腾矩阵乘另外涉及 Cube 与 Vector 之间的结果交接，后文将其与纯向量路径分别计时。
+\begingroup\setlength{\intextsep}{6pt}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.92\linewidth]{figures/cuda-memory-hierarchy.pdf}
+\Description{左侧为主机 CPU 和系统内存，右侧为 GPU 及其显存。GPU 内多个 SM 共用 L2，各 SM 内标有寄存器文件以及 L1 与共享内存所用的片上存储。}
+\caption{CUDA 的主机与设备存储层次。蓝色为全局内存，绿色为各 SM 内的共享内存，向量加法的输入缓冲槽位于其中。省略号表示其余图形处理集群（GPC），图中 GPC 和 SM 数量仅作示意。据 NVIDIA《CUDA Programming Guide》图 2 重绘\cite{cudamodel}。}
+\label{fig:cuda-memory-system}
+\end{figure}
+\endgroup
 
 \subsection{分块、复用与流水}
-若一次矩阵乘迭代为 $m_t\times n_t$ 个输出累加 $k_t$ 项，理想情况下只需搬入 $m_tk_t+k_tn_t$ 个输入，却可执行 $m_tn_tk_t$ 次乘加。扩大输出块可以提高复用，也会增加片上输入与累加器所需容量。向量加法提供了重要的反例：每个输入元素仅参与一次加法，放入 shared 或 UB 的主要潜在收益来自搬运组织，而非多次使用同一元素。在 CUDA 侧保留直接全局读写基线，才能检验额外中转是否值得。
+矩阵乘中，同一输入子块可供多个输出复用。向量加法中，每个 FP32 输出只需读两个数、写一个数，共 12 字节。为判断片上中转是否值得，CUDA 实验同时测量直接读写和经共享内存搬运的版本。
 
-令 $P_i$ 表示搬入第 $i$ 块，$C_i$ 表示消费该块。正确执行要求消费开始前搬入已完成；若槽位被复用，还要求上一轮消费结束。双缓冲把 $i$ 与 $i+1$ 映射到不同槽位，允许提前发起 $P_{i+1}$。在理想化的两个独立阶段模型中，$q$ 块的串行时间为 $q(t_P+t_C)$，理想流水时间为 $t_P+t_C+(q-1)\max(t_P,t_C)$。真实设备还存在写出、队列、屏障、片上容量限制和并发任务竞争。即使源码允许重排，实际重叠也要由独立证据确认。
+双缓冲（double buffering）让第 $i+1$ 块的搬入可以提到第 $i$ 块计算之前（图~\ref{fig:pipe}）。目标槽须等上一次消费结束后才能覆盖，新数据须在首次读取前到达。CUDA Add 中每个线程只消费自己搬入的四个元素；Ascend C 中，消费者从输入队列取得张量，用完后释放槽位。后文固定每块 512 个元素，分别比较预取顺序和同步范围。
 
-\begin{figure}[htbp]
+本文只在调度抽象层面比较 CUDA 的 stage 与 Ascend C 的 slot、队列深度：它们都表示在途数据块及可复用缓冲资源，硬件实现并不等同。CUTLASS 将 stage 写入模板流水，Ascend C 通过 UB 槽位和队列交接搬运与消费 \cite{cutlass,ascadd}。
+
+\begingroup\setlength{\intextsep}{6pt}
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[node distance=2.5mm, every node/.style={font=\small}, box/.style={draw=navy!70,rounded corners=2pt,inner sep=4pt}, arrow/.style={-{Stealth[length=1.6mm]},navy}]
-\node[anchor=east] (r1) at (0,0) {串行提交};
-\node[box,right=of r1] (a) {搬入 $i$}; \node[box,right=of a] (b) {等待 $i$};
-\node[box,right=of b] (c) {计算 $i$}; \node[box,right=of c] (d) {搬入 $i+1$};
-\draw[arrow] (a)--(b); \draw[arrow] (b)--(c); \draw[arrow] (c)--(d);
-\node[anchor=east] (r2) at (0,-.85) {预取提交};
-\node[box,right=of r2] (e) {搬入 $i$}; \node[box,right=of e] (f) {等待 $i$};
-\node[box,fill=teal!12,right=of f] (g) {搬入 $i+1$}; \node[box,right=of g] (h) {计算 $i$};
-\draw[arrow] (e)--(f); \draw[arrow] (f)--(g); \draw[arrow] (g)--(h);
-\end{tikzpicture}
-\Description{两条任务序列对照，预取版将下一块搬入提前到当前块计算之前。}\caption{CUDA Add 的稳态提交顺序示意。下排先向另一槽提交拷贝，再消费已就绪的当前槽；箭头表示程序顺序，框宽不代表实测时长。昇腾的就绪与消费通过入队和出队表达，基础对照保留逐块屏障，补测另行改变同步范围。}\label{fig:pipe}
+\includegraphics[width=.93\linewidth]{figures/cuda-add-buffer-schedule.pdf}
+\Description{A 的三个数据块依次在槽 0 搬入和计算。C 在槽 0、1 间交替，计算块 0 时可搬入块 1，计算块 1 时可向槽 0 搬入块 2。}
+\caption{CUDA 向量加法的单缓冲串行（A）与双缓冲预取（C）。每行代表一个共享内存槽。C 先向空闲槽提交下一块的搬运，再读取另一槽计算当前块；同列操作可重叠，列宽不表示耗时。}\label{fig:pipe}
 \end{figure}
+\endgroup
 
 \input{sections/scheduling}
 \section{编译机制：哪些信息何时可用}
-\subsection{形状、TilingData 与特化}
-一个形状可在模型导出、编译或 Host 收到输入时确定。这三个时间点提供不同的优化机会。以物理行容量 $B=256$、逻辑行宽 $N$ 为例，即便 Host 已知 $N$，仅把它作为参数传给通用内核，设备代码仍须处理所有合法宽度。若编译时已实例化完整行与带尾行两个实现，Host 可按 $N=B$ 选择入口，完整行版本的编译器即可把“列是否有效”折叠为真。编译器只需要在该入口下证明条件恒真；Host 则必须保证选择谓词与实际输入一致。
+\subsection[形状、TilingData 与特化]{形状、\hyperlink{term.data}{TilingData} 与特化}
+Softmax 的物理行容量固定为 256，逻辑行宽 $N$ 由 Host 在运行时取得。通用入口须处理所有支持的行宽；当 $N=256$ 时，Host 可以调用编译期生成的完整行入口。两条路径的验证方法见表~\ref{tab:shape}。
 
 \begin{table}[htbp]
 \caption{一项 Shape 特化跨越的三个阶段。}\label{tab:shape}
@@ -105,107 +151,200 @@ Host 运行期 & 读取逻辑形状，选择已生成入口，准备动态参数
 Device 运行期 & 通用版处理有效长度；完整版按固定宽度归约、写回 & GPU 的行宽读取和谓词；NPU 的尾部写入循环与写回策略\\ \bottomrule
 \end{tabularx}\end{table}
 
-分块参数与分派键承担不同职责。在 CANN 的框架算子接口中，Host 可以把长度、块数等写入 TilingData，并用 TilingKey 或模板组合选择执行路径\cite{asctpl}。实际映射到多少入口取决于构建方式。本文的昇腾 Softmax 基础实验直接在 Host 选择两个命名入口，再传入含 4 字节行宽的结构；这个实验验证了三阶段分工，后续 ACLNN 实验另计入框架分派及同步。CUDA 的类似选择既可写在 Host，也可由 CUTLASS 等库组织。模板的静态 tile 形状与每次调用的动态问题规模可以同时存在\cite{cutlass}。
+昇腾基础实验直接调用两个命名入口。在测量整批耗时的 \hyperlink{term.aclnn}{ACLNN} 实验中，主机通过 \hyperlink{term.data}{TilingData} 向通用版传递行宽，通过 \hyperlink{term.key}{TilingKey} 选择已编译的内核版本（图~\ref{fig:ascend-tiling-flow}）\cite{asctpl}。开发者在代码中规定\redunderline{主机如何根据行宽和分派策略计算键值}，也规定\redunderline{键值对应的内核版本}。\textbf{具体的 TilingKey 由主机在运行时选择。}例如，同为 $N=256$，在一律使用通用版的策略下，主机设键值 0，在启用满行专用版的策略下则设键值 1。术语说明见附录~\ref{app:ascend-terms}。
+
+\redunderline{主机知道行宽以后，为什么编译器就能安全地删掉一段代码}？以图~\ref{fig:ascend-tiling-flow} 的满行版为例，编译器在编译 \texttt{soft\_row<256>} 时就知道模板行宽等于物理行容量，因而\redunderline{省去屏蔽无效列的}\allowbreak\redunderline{循环}。主机在运行时只把 $N=256$ 的行交给这个版本，保证每次调用的 256 列都有效。若把 $N=255$ 的行也交给它，第 256 列就会错误地参与归约。
+
+Triton 将共享内存分配按变量活跃区间（live interval）组织，并通过 RAW/WAR 依赖分析插入同步~\cite{triton}。因此双缓冲槽位在旧数据最后一次读取前不能被新数据覆盖，本文 Add 的槽位复用正是这一约束的手写实现。
 
 \subsection{值的使用关系与内存依赖}
-令 $T=XW,\ U=T+b,\ Y=\max(0,U)$。在保持每个元素的归约顺序和舍入语义时，有两种返回约定可以区分图改写的合法性：
-\[
-\begin{aligned}
- \operatorname{return}(Y):     &&T_{ij}&\longrightarrow U_{ij}\longrightarrow Y_{ij};\\
- \operatorname{return}(T,Y):   &&T_{ij}&\longrightarrow \{\,\operatorname{store}(T_{ij}),\ U_{ij}\longrightarrow Y_{ij}\,\}.
-\end{aligned}
-\]
-第一种允许在局部累加值上完成后处理，第二种要求保存原始乘积，却仍允许用当前累加值计算 $Y$。用 SSA 的定义—使用关系描述时，返回值相当于新增的使用者。实际内存操作还受别名、覆盖与可见性影响；分析某个标量值已无使用者，不能单独证明一个可能被其他指针读取的写操作可删除。MemorySSA 的内存定义、使用与合流提供了分析这些关系的工具\cite{memoryssa}。本实验的输入、输出和临时缓冲独立分配，乘加次序固定，这些条件收窄了证明范围。
+{\centering
+\begin{tikzpicture}[
+  font=\small, box/.style={draw=navy!55, align=center, inner xsep=4pt,
+    inner ysep=3pt, minimum height=29pt},
+  contract/.style={box, fill=navy!6, minimum width=65pt},
+  use/.style={box, minimum width=104pt},
+  action/.style={box, fill=teal!5, minimum width=174pt},
+  flow/.style={-{Stealth[length=4pt]}, draw=navy, line width=.65pt}]
+  \node[contract] (one) {\texttt{return Y}};
+  \node[use, right=13pt of one] (oneuse) {$T$ 仅用于计算 $U$};
+  \node[action, right=13pt of oneuse] (onewrite)
+    {直接给局部累加值加偏置，再做激活\\只写回 $Y$};
+  \node[contract, below=5pt of one] (two) {\texttt{return T, Y}};
+  \node[use, right=13pt of two] (twouse) {$T$ 用于计算 $U$\\调用方也要读取 $T$};
+  \node[action, right=13pt of twouse] (twowrite)
+    {保留原始乘积 $T$，加偏置并激活得到 $Y$\\分别写回 $T$ 和 $Y$};
+  \node[above=4pt of one, inner sep=0pt] {返回约定};
+  \node[above=4pt of oneuse, inner sep=0pt] {谁使用乘积 $T$};
+  \node[above=4pt of onewrite, inner sep=0pt] {归约完成后，融合内核如何写回};
+  \draw[flow] (one) -- (oneuse); \draw[flow] (oneuse) -- (onewrite);
+  \draw[flow] (two) -- (twouse); \draw[flow] (twouse) -- (twowrite);
+\end{tikzpicture}\par}
+\smallskip
+两种约定下都须保持归约顺序和舍入语义。本实验的缓冲区独立分配。若多个指针可能指向同一存储，删除写入前还须检查其他指针能否读到该值。MemorySSA 可用于组织这类内存依赖\cite{memoryssa}。
 
-同一原则适用于异步拷贝。即使编译器知道两个 tile 的数学计算互不相干，若物理上复用同一个槽，提早写入仍可能覆盖上一轮输入。扩大缓冲深度改变了内存依赖关系，等待与屏障又限制可执行的指令顺序。后端要从这种合法调度中获得收益，还需要足够多的独立计算覆盖等待，并控制新增资源开销。第~\ref{sec:cases}节的三个实验分别检查这些条件。
+第~\ref{sec:inductor}节对照 PyTorch 2.7.1 CPU TorchInductor 在两种返回约定下生成的程序，再与 GPU/NPU 实验中显式选择的内核比较。
 
-\paragraph{自动选择与人工调度的证据}
-项目中的 CPU 对照提供了观察真实编译器的窗口。在 PyTorch 2.7.1 CPU TorchInductor 上，单输出图生成一次 \code{addmm} 调用并复用其缓冲执行 ReLU；双输出图生成 \code{mm} 保存原始 $T$，再用一个循环计算 BiasAdd 和 ReLU。两种情况下生成的程序都能对上图输出的使用关系。本文的 GPU/NPU 融合由生成器或 Host 显式选择，后端负责把选择好的内核降低为设备指令；这两类证据所能回答的问题不同。
+\begingroup\setlength{\intextsep}{6pt}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ascend-tiling-flow.pdf}
+\Description{左侧为 Host，右侧为昇腾设备。蓝色箭头将 TilingData.width 中的行宽 256 传给通用版。绿色箭头从 TilingKey 分叉，键值 0 选择通用版，键值 1 选择编译时已确定行宽的满行版。}
+\caption{Ascend C Softmax 的行宽传递与内核分派。同为 $N=256$，键值 0 选择通用版，从 \texttt{TilingData.width} 读取行宽；键值 1 选择 \texttt{soft\_row<256>}，行宽由模板参数确定。依据本文实现绘制，Host 与 Device 间的参数传递参考文献~\cite{asctilingflow}。}
+\label{fig:ascend-tiling-flow}
+\end{figure}
+
+\endgroup
 
 \input{sections/ir}
-\section{研究方法与三个算子案例}\label{sec:cases}
-\subsection{设备、对照与统计口径}
-三项主实验使用 FP32、设备驻留输入和同平台配对对照。GPU 分别为 Windows WDDM 下的 RTX 5060 Ti（CUDA 13.2，sm\_120）及 Linux/Slurm 上的 H200（CUDA 13.0，sm\_90）。NPU 为 Ascend 910B3，CANN 9.0.0、毕昇 clang 15.0.5；Add 与 Softmax 使用独占队列复测结果。编程接口的讨论还参考 CANN 9.1 系列公开手册，实测结论以本机编译版本为准。H200 的 Add/Softmax、线性层及后续布局对照均使用单卡 Slurm 作业；910B3 的布局对照分别测量驻留权重、加载时转换和图内生成权重。实验数据和复核方式见附录。
- 
-每个形状启动三个独立进程，每进程预热后做 25 轮，轮内随机排列版本。GPU 每批 64 次；昇腾 Add 与 Softmax 每批 32 次，线性层短、长归约分别为 32 和 4 次。设备事件包围一批连续提交，除以批内次数得到平均单次耗时；两方案用同一进程、同一轮配对。记 $b_r,v_r$ 为基线与待测版本的批次平均耗时，文中加速比统一为
-\[
-S=\operatorname{median}_{r=1}^{75}(b_r/v_r).
-\]
-$S>1$ 表示待测版本更快。配对比值的中位数通常不同于两个延迟中位数之商。批次体现短时变化，三个进程才是独立复测层级；图中箱体展示测量分布，不能直接读作总体置信区间。校验、Host 微基准和 profiling 均与设备延迟计时分开。
+\section{实验：从内核依赖到整图布局选择}\label{sec:cases}
+{\centering\footnotesize
+\begin{tikzpicture}[
+  relbox/.style={draw=black, fill=white, align=center, inner xsep=3pt,
+    inner ysep=2pt, minimum height=20pt, text width=94pt},
+  reltarget/.style={relbox, text width=165pt},
+  relflow/.style={-{Stealth[length=3pt]}, draw=black, line width=.45pt}]
+  \node[relbox] (move) {移动下一块搬运};
+  \node[anchor=east, left=10pt of move] {在一个内核内};
+  \node[reltarget, right=10pt of move] (readend) {上一次读取何时结束};
+  \node[relbox, below=3pt of move] (guard) {删除边界判断};
+  \node[reltarget, below=3pt of readend] (inputs) {哪些输入会进入该内核};
+  \node[relbox, below=3pt of guard] (cross) {跨越算子边界};
+  \node[reltarget, below=3pt of inputs] (visible) {哪些中间值对调用方可见};
+  \draw[relflow] (move) -- (readend);
+  \draw[relflow] (guard) -- (inputs);
+  \draw[relflow] (cross) -- (visible);
+\end{tikzpicture}\par}
+四个实验从内核内部逐步扩展到整张计算图。向量加法检验\redunderline{流水和同步范围}，Softmax 检验形状信息能否支持\redunderline{边界判断消除}。跨越算子边界后，线性层用返回值和活跃性分析\redunderline{融合与写回}，动态权重图则把消费者的布局需求和转换成本纳入\redunderline{整图选择}。这些对照考察 AKG 涉及的流水、存储、融合和布局变换~\cite{akg}。本文测量手写候选实现，未复现 AKG 的自动调度过程。
 
-\input{sections/method}
-\subsection{案例一：向量加法中的预取与缓冲成本}
-相同的 256 个逻辑任务各处理 1、2 或 32 个连续 tile，每个 tile 含 512 个 FP32 元素。输入 $x,y$ 逐元素相加，输出 $z$ 逐元素对照 CPU 并检查尾区。A 为单缓冲串行，B 为双缓冲串行，C 为双缓冲预取；比较 B 与 C 可以固定两路输入缓冲总量为 8 KiB。昇腾还有 2 KiB 输出 UB，CUDA 直接写回全局内存。两端的任务数相同，物理并行度和输出策略各异。
+向量加法、Softmax 和线性层均在同一设备上配对比较实现。除另行说明，加速比取各轮“基线耗时除以待测版本耗时”的中位数，大于 1 表示待测版本更快。设备配置、计时流程和统计公式见附录~\ref{app:methods}。
 
-在 CUDA 实现中，一个块含 128 个线程，每个线程从两路输入各拷贝 16 字节，仅消费自己搬入的元素。两张 GPU 的 SASS 均显示 \code{LDGSTS.E.BYPASS.128} 和等待指令。128 表示 128 位；该路径将 16 字节搬到 shared，并绕过 L1。在 C 的稳态代码中，下一块的两条搬运位于当前块的加法之前。在昇腾上，程序通过 \code{DataCopy}、入队、出队和释放管理两路本地输入；C 先提交下一块，随后消费当前块，三种版本都在逐块写出后保留全流水屏障。
+\subsection{搬运能否提前？向量加法的双缓冲调度}
+对同一向量加法，A 用一个槽串行搬入，B 用两个槽串行搬入，C 用相同的两个槽预取下一块。B 与 C 的差别是提交顺序。图~\ref{fig:pipe} 中的重排成立要满足两个条件：写入下一槽前，旧输入已经读完；消费新输入前，搬运已经完成。两张 GPU 的反汇编都能看到异步拷贝和等待，在 C 的稳态循环里，下一块的拷贝确实位于当前块加法之前。昇腾用队列交接输入，基础对照的两版均保留逐块全流水屏障。
+
+在 910B3 上，这两个条件还受到 \fbox{\strut UB 可用容量}、\fbox{\strut 队列深度} 和 \fbox{\strut 尾块处理}方式的共同约束。双缓冲会分摊片上空间，队列深度限制尚未消费的搬运数量，不能整除主块的尾块需要单独处理；同步范围决定槽位何时可以安全复用。因此本实验把“\termhighlight{提前搬入下一块}”和“\termhighlight{缩小同步范围}”分开对照，分别测量搬运顺序与等待范围的影响。
 
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/add.pdf}
-\Description{三个设备各有三组箱线，32 个 tile 时 H200 中位数高于 1，910B3 低于 1，RTX 接近 1。}\caption{Add 在三台设备上的配对比值 B/C。箱体覆盖第 25 至 75 百分位，须端取第 10、90 百分位以内的观测，黑线为中位数，三枚彩点为各进程中位数；虚线为持平。每组 75 对批次，一块输入时没有相邻 tile 可预取。}\label{fig:add}\end{figure}
+\Description{每台设备按每任务 1、2、32、64、128、256 块各绘一个箱体。RTX 的短任务波动较大，910B3 在 128、256 块时预取更快。}\caption{向量加法的配对耗时比 B/C，大于 1 表示预取更快。32 至 256 块取自同一轮规模扫描，每箱含 75 对批次。箱体覆盖中间 50\% 的比值，须端取第 10 至 90 百分位内的最远观测。黑线为总体中位数，彩点为三个进程各自的中位数，虚线表示持平。}\label{fig:add}\end{figure}
 
-在 32 tiles 的稳态条件，H200 的 B/C 为 $1.0286\times$，三个进程均为正收益。C 的延迟为 $22.952\us$，仅略低于直接全局读写版本的 $23.078\us$。独立一次 Nsight Compute 采样中，long-scoreboard 停顿指标由 86.13\% 降至 82.51\%；设备时钟包围等待指令得到的每 tile 等待区间也由约 1058 降至 970 周期。这些观测支持“提前提交缩短了部分等待”，指标包含多种内存依赖和调度时间，无法换算为精确的引擎重叠率。
+每任务 32 块时，H200 上 C 比 B 快约 3\%，RTX 上二者持平；910B3 上 C 略慢，单槽串行 A 反而最快。RTX 短任务的逐轮波动尤其明显；仅有一块时没有下一块可预取（图~\ref{fig:add}）。各版本的绝对延迟和短任务的空对照见附录~\ref{app:add}。
 
-RTX 的 B 和 C 分别为 $106.461\us$、$106.460\us$，配对比为 $0.9987\times$。910B3 的 B 和 C 分别为 $89.114\us$、$90.556\us$，三个进程的配对比为 0.9838、0.9840、0.9841；单缓冲 A 反而以 $83.783\us$ 最快。这将两项代价区分开来：在 A 与 B 之间，增加缓冲并保持串行已伴随耗时上升；在 B 与 C 之间，缓冲容量相同，调整提交顺序也未抵消开销。下文单独改变屏障范围，检验同步对结果的影响。msprof 记录的是各引擎累计活动，不能单独还原相邻 tile 的重叠时间。
+H200 与 RTX 5060 Ti 的差异还反映了目标设备的资源和执行环境。H200 是数据中心 GPU，显存带宽、SM 资源规模以及异步搬运的吞吐条件与消费级 RTX 5060 Ti 不同；后者还运行在 Windows WDDM 环境。相同的预取顺序因此可能在 H200 上形成更稳定的搬运与计算重叠，在 RTX 上则 \termhighlight{被启动、等待和调度开销抵消}。开发者设计双缓冲和预取时，应把目标 GPU 的\redunderline{内存带宽、并发资源、异步拷贝路径与运行时环境}纳入设计考量。
 
-\input{sections/add}
+\paragraph{预取位置与同步范围}
+图~\ref{fig:ascend-add-scale} 将 910B3 的两项决策分开测量。固定逐块屏障，预取在每任务 32、64 块时略慢，在 128、256 块时转为更快。长序列中，串行版每个输出元素的耗时上升更多。块数与工作集同时增大，计时尚不能区分缓存效应和搬运重叠。
 
-\paragraph{固定预取顺序，单独改变屏障}
-在 910B3 补测中，两个版本都提前搬入下一块，两路输入与输出队列的深度均为 2。两版只相差写出后的一道全流水屏障。仅靠队列的版本仍在消费前出队，释放已用张量后才复用槽位。每任务处理 1、2、3、32 块时，全屏障/仅队列的设备时间分别为 12.07/11.97、12.44/12.20、13.08/12.51、90.63/61.42 微秒（各 75 轮中位数）。第三块首次复用第一个槽，24 组输出校验均通过。32 块时耗时下降 32.2\%，支持把逐块全屏障缩小到队列依赖；与图~\ref{fig:add} 中固定屏障、仅挪动预取位置的对照回答不同问题。
-\subsection{案例二：Softmax 的完整行特化}
-每次处理 256 行，物理步长均为 256，逻辑行宽 $N\in\{127,128,255,256\}$。对有效列计算
-\[
-y_{ij}=\frac{\exp(x_{ij}-m_i)}{\sum_{k<N}\exp(x_{ik}-m_i)},\qquad m_i=\max_{k<N}x_{ik}.
-\]
-若把尾部填充列计入最大值或指数和，所有有效输出都可能改变。测试把填充值设为 $+10000$，覆盖全负行、常数行及大动态范围输入，并与 FP64 参考逐元素对照、检查行和及输出尾区。GPU 有效列最大绝对误差低于 $8.1\times10^{-8}$，NPU 低于 $1.3\times10^{-7}$。比较始终固定单个平台的归约顺序、物理容量与线程或任务分工。
+	反过来固定预取顺序，只把每次写出后的全流水屏障缩小为队列依赖，32 块时耗时由 90.63 降至 61.42 μs。两条曲线的输出队列配置不同，应分别与各自的基线比较。对编译器而言，\redunderline{先找出保证槽位安全所需的等待，才能判断哪些屏障}可缩小；在这个范围内，是否提前搬运还取决于目标设备和工作量。
 
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/softmax.pdf}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{figures/ascend-add-scale.pdf}
+\Description{圆点曲线在 64 与 128 块之间跨过持平线，方点曲线在四个测点均高于持平线。}
+\caption{910B3 向量加法的规模补测。圆点表示固定屏障时提前预取的收益，方点表示固定预取时缩小同步范围的收益。各点为 75 轮配对耗时比的中位数，虚线表示持平。}\label{fig:ascend-add-scale}
+\end{figure}
+
+\subsection{边界判断能否删除？Softmax 的形状特化}
+Softmax 只对逻辑行宽 $N$ 内的列做归约。通用入口需要判断列号 $j<N$；若 Host 保证只有 $N=256$ 的满行进入专用入口，所有参与计算的列都满足该条件。我们在同一物理行容量下比较通用与分派方案。三个非满行宽度都走通用入口，为图~\ref{fig:soft} 提供了同入口计时对照。
+
+\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{figures/softmax.pdf}
 \Description{四种行宽在三台设备上的配对耗时比值均接近 1。}\caption{Softmax 的通用/分派配对耗时比。点为 75 轮合并中位数，短竖线给出三个进程各自中位数的范围；同一行宽的横向错位仅用于区分设备。前三个宽度的两个方案均调用同一设备入口，提供计时背景波动的对照。}\label{fig:soft}\end{figure}
 
-当 $N=256$，Host 可以选择无尾部的完整行入口。GPU 的 PTX 通用版读取 $N$ 并形成列谓词，sm\_90、sm\_120 的通用 SASS 均出现带谓词的读取，完整行版省去了该检查。完整行代码段为 4096 B，通用版为 4224 B；同时保留两者会让设备代码段总量从 4224 增至 8320 B。910B3 的 msprof 轨迹显示四种行宽的八次执行中，七次调用通用入口，一次调用完整行入口。通用函数 1828 B、完整行函数 1708 B，二者的差异还包括写回方式。设备反汇编工具未能逐条解码该 NPU 目标，因此以源码、符号尺寸和轨迹支持这里的判断。
-
-完整行在 RTX、H200、910B3 的配对比依次为 1.0041、1.0094、0.9990。在 910B3 上通用版与分派版为 $10.553\us$、$10.564\us$。通用版的尾部循环在满行时本来就迭代零次；主计算仍要完成两次归约、指数计算和归一化。这个案例的编译结论在于决策位置确实改变，性能结论则是满行特化在所测范围的收益很小。Host 选择函数的热循环微基准仅测纳秒量级的参数和入口选择，不含框架调度、驱动参数封装或设备启动。
+两张 GPU 的通用版均有带谓词的加载，满行版省去了相应检查。910B3 的执行轨迹确认选中了专用入口，现有符号与源码能核对入口和写回策略，尚不足以逐条确认机器指令。三台设备上，满行特化带来的设备延迟变化都小于 1\%。边界处理可以简化，两次归约、指数与归一化仍须执行。
 
 \input{sections/soft}
 
-\paragraph{把形状选择放回框架路径}
-在 910B3 上通过 ACLNN 比较通用入口、仅特化 256、同时特化 128/255/256 三种策略。人工序列每批 16 个请求，宽度 127、128、255、256 分别出现 1、4、2、9 次。计入工作区查询、执行和批末同步，75 批的每请求平均墙钟时间中位数依次为 24.67、19.15、15.33 微秒。宽度 127 在三种策略中都走通用入口，均约 25 微秒。此次框架内核统一写出整行并保证填充区为零，与图~\ref{fig:soft} 的命名入口实现及设备计时边界均有区别。36 组校验通过，设备二进制可辨认四个 TilingKey 对应的符号；现有反汇编无法确认逐条删除了哪些机器指令。
-\subsection{案例三：线性层融合的收益为何反转}
-固定 $M=256,N=512,K\in\{16,512\}$，计算 $T=XW$ 和 $Y=\mathrm{ReLU}(T+b)$。分开版先执行矩阵乘并写 $T$，再用一个后处理内核完成偏置和激活；融合版在输出块仍在片上时消费累加值。每个完整 $T$ 占 $256\times512\times4=512$ KiB。只返回 $Y$ 时，融合可以省去 $T$ 的一次写入及一次重读，共 1 MiB 逻辑访问；同时返回 $T,Y$ 时保留一次写入，仍省去 512 KiB 重读。缓存可能改变实际片外流量。输入为可精确表示的二进制分数，在所测归约范围内，所有应返回的张量均逐元素通过 FP64 参考校验。
+\subsection{中间张量能否省去写回？线性层的融合}
+实验分别在只返回$Y$、同时返回$T$和$Y$两种约定下，比较分开执行与融合执行。分开执行先将 $T$ 写入全局内存，再由后处理读回。融合执行直接使用输出块的累加值，两种约定下都能省去后处理对 $T$ 的重读，但只有单输出时还能省去 $T$ 的写回。输入构造和校验见附录~\ref{app:linear}。
 
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/fusion.pdf}
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{figures/fusion.pdf}
 \Description{四行四列热力图中，两个 GPU 与纯 Vector 融合均快于各自基线，Cube 加 Vector 的四个单元格均小于 1。}\caption{四条后端实现、两种归约长度和两种输出约定下的分开/融合配对加速比。每格按 75 对计时计算。绿色表示融合更快，暖色表示融合更慢；颜色以 1 为中心，两侧分别线性映射，格内数值给出精确对照。}\label{fig:fusion}\end{figure}
 
-GPU 两端都使用相同的 $16\times16$ 共享内存分块和 FP32 乘加主循环。H200 单输出的四项延迟为：$K=16$ 时由 $4.739\us$ 降至 $2.841\us$，$K=512$ 时由 $23.576\us$ 降至 $21.714\us$。归约长度增长 32 倍，两组延迟中位数的差仍约为 $1.9\us$。输出规模和省去的启动次数保持相同，相近的绝对节省在短归约上占更大比例。RTX 在两种 $K$ 下的配对比分别为 1.692 和 1.054，趋势一致。这里测量的是固定的 FP32 实现，两组 GPU 数值不代表 Tensor Core 库函数的峰值性能。
+图~\ref{fig:fusion} 中，两台 GPU 在短归约上的融合收益最大。同一台 910B3、同样只返回 $Y$ 时，短归约的纯 Vector 路径融合加速 $1.199\times$，而 \hyperlink{term.units}{Cube} 与 Vector 协作的路径为 $0.896\times$。两者都少了一次启动，但混合内核要跟随矩阵乘的结果块读取偏置、同步并写出，原先按整行连续执行的后处理随之改变。
 
-在同一台 910B3 上，单输出、$K=16$ 的 Vector 路径由 $12.719\us$ 降至 $10.618\us$，Cube 与 Vector 混合路径却由 $39.877\us$ 增至 $44.567\us$。两种融合都把两个设备任务缩减为一个。双输出条件下后者由 $39.862\us$ 增至 $47.089\us$，反转更明显。独立后处理一次覆盖 $8\times512$ 个元素并连续读写；混合内核跟随矩阵乘产生的 $16\times64$ 结果块，逐块取偏置、按行做向量加法、同步并跨步写出。$K=512$ 的单次跟踪中，三种矩阵乘内核的 Cube MAC 活动均为 $6.756\us$，融合后混合内核的 Vector 活动从约 $0.03\us$ 增至 $1.86\us$。这些证据定位了工作发生变化的位置，但分块、写出和同步同时变化，现有结果无法唯一分解其贡献。
+因此，线性层融合的收益不只来自减少一次 kernel launch。TVM 将偏置和激活并入矩阵乘的收尾阶段，本报告还比较了不同返回值约定和 Ascend C 的 Vector/Cube 路径~\cite{tvm}。CUTLASS 将收尾计算和写回布局放入 epilogue；融合还可能改变寄存器生命周期、shared memory 交换及 Cube/Vector 交接~\cite{cutlass}。本实验的 910B3 混合路径表明，少一次启动仍可能因后处理块形状和单元交接而变慢。
 
-\paragraph{固定启动次数，隔离后处理分块}
-在 910B3 的双输出图中，保留同一个 ND Matmul、两次启动与 32 个后处理任务，比较独立 BiasAdd--ReLU 的两种遍历方式。分块从 $8\times512$ 改为 $16\times64$，$K=16$ 的整图从 40.76 增至 42.74 微秒，$K=512$ 从 57.15 增至 58.98 微秒；后者仅测后处理也从 3.70 增至 5.12 微秒。两种版本的原始乘积与最终激活均通过校验。这说明后处理的块形状和随之改变的地址访问能独立影响时间。融合内核还改变了执行单元交接与同步，其全部差额仍需其他对照。
+为检验分块的影响，我们保留相同的矩阵乘和两次启动，只让后处理从整行遍历改为跟随矩阵乘的小块遍历。在 910B3 长归约双输出图上，整图由 57.15 增至 58.98 μs。该对照测得分块改变后的净代价，其中同时包含搬运、屏障和写回次数的变化。
 
 \input{sections/linear}
-\input{sections/swizzle}
+
+\subsection{多种布局都合法时，整图应选择哪一种？}
+线性层实验通过返回值判断一份中间结果能否省去。现在保留生产者与消费者之间的张量 $W$，允许改变它的物理排列。只要每个使用者都能按约定取得同一逻辑元素，行优先（\hyperlink{term.formats}{ND}）和分块（\hyperlink{term.formats}{NZ}）都可作为内部布局。要决定是否重排，先测消费者读取两种布局的时间，再把转换和生产者写出的成本计入整图。若调用方还要求返回 ND，候选方案还须承担保留这份结果的成本。本文用一个简化成本式表达这一选择：
+\[
+\colorbox{yellow!28}{$\displaystyle C(\text{方案})=C(\text{生产者})+C(\text{转换})+C(\text{消费者})+C(\text{额外返回或写回})$}.
+\]
+各项表示该候选在设备上的相应耗时，最后一项覆盖输出约定导致的副本或额外写回。这个分解与 TVM 对生产者、布局转换和消费者融合代价的分析方向一致，但本文只对有限的手写候选进行测量~\cite{tvm}。
 \input{sections/nz}
 \input{sections/npu-layout}
 \input{sections/gpu-graph}
 \section{讨论：程序员与编译器的优化责任}
-\paragraph{预取的收益取决于剩余等待}
+\paragraph{\redunderline{预取的收益取决于剩余等待}}
 程序员可以选择两块缓冲并把下一块搬运提前；编译器与硬件可在依赖允许的范围内安排执行。它们都受实际计算量、可复用数据量和同步边界约束。对只使用一次的 Add，H200 上即使等待指标下降，直接读写实现仍接近流水版。对 910B3，逐块屏障限制了可用调度空间。把双缓冲视作候选调度，随后在给定形状、资源预算与后端内选择版本，更符合本实验的观察。AKG 对存储层次和融合进行联合建模，正说明其中的资源约束必须进入调度表示\cite{akg}。
 
 \paragraph{特化值得做的条件}
-Host 建立输入谓词，编译器据此生成精简版本，运行时可靠地选择入口，这三步缺一不可。Softmax 证明静态知识可以消除通用代码中的一项检查，但归约和指数占据主体，单一检查消失带来的差异有限。若继续为更多行宽分别生成内核，代码体积和测试组合会随候选数增加。何时应为热门形状保留专用入口，应结合真实形状频率、通用路径实际做的额外工作和版本维护成本判断。
+GPU 的满行专用入口省去了部分边界判断，两次归约、指数和归一化仍然保留。与通用入口相比，实测设备时间变化很小。为多个热门宽度生成专用内核则增加了代码体积和测试组合。是否保留一个入口，应结合\termhighlight{实际行宽频率}、\termhighlight{它能省去的工作}和\termhighlight{分派成本}判断。
 
 \paragraph{从合法性走向盈利性}
-RTX 的短归约补测与 910B3 混合实现对相同的融合规则给出了两种结果。前者可以把约九成同期收益对应到额外空启动的差值，后者虽然减少了一个任务，却增加了块内后处理的代价。一个面向多后端的融合规则至少需要同时记录返回值、后处理块形状和执行单元，才能把这两种情形区分开。
+RTX 的短归约补测与 910B3 混合实现对相同的融合规则给出了两种结果。短归约时，RTX 对额外启动的成本敏感。在 910B3 混合实现中，融合减少了一次启动，但改变后处理的分块与写出方式后，整图耗时上升。一个面向多后端的融合规则至少需要同时记录\termhighlight{返回值}、\termhighlight{后处理块形状}和\termhighlight{执行单元}，才能把这两种情形区分开。
 
 \paragraph{有效性边界}
 这是少量算子与形状上的机制研究。两张 GPU 的驱动、操作系统和编译器版本不同；NPU 使用不同的执行单元、向量接口及计时批量大小。单设备对照控制了主要算法和输入，跨设备对照用于观察调度效果的方向。小于百分之一的差异需结合进程间波动和同入口对照解读。源程序下发的搬运顺序、设备任务计数、引擎活动时间和真实时间轴的重叠比例是不同观测。手册说明可表达的行为，编译产物限定实际生成的代码，计时只刻画所测工作负载的净效果。
 
 \input{sections/discussion}
 \section{结论与后续研究}\label{sec:next}
-CUDA C++ 从线程和内存操作出发，Ascend C 的向量范式从张量块、队列与计算单元出发。两者都能表达预取、特化和融合，但把依赖、分块与形状信息放在了不同层次。在 910B3 上，双缓冲的稳态延迟对屏障范围敏感，形状分派的收益随入口实现和请求序列变化；后处理的块形状在启动次数相同的条件下也会影响整图延迟。因此，编译器除了证明变换保持语义，还需要知道数据将由哪个单元、以多大的块、在何种同步条件下消费。
+CUDA C++ 从\termhighlight{线程和内存操作}出发，Ascend C 的向量范式从\termhighlight{张量块、队列与计算单元}出发。两者都能表达预取、特化和融合，但把\termhighlight{依赖、分块与形状信息}放在了不同层次。在 910B3 上，每任务 32 块时的双缓冲延迟对\termhighlight{屏障范围}敏感，形状分派的收益随入口实现和请求序列变化；后处理的块形状在启动次数相同的条件下也会影响整图延迟。因此，编译器除了证明变换保持语义，还需要知道数据将由哪个单元、以多大的块、在何种同步条件下消费。
 
-布局传播给出了直接的编译器判据：先从所有使用者与返回契约求出允许的物理表示，再比较包含生产者、转换和消费者的整图时间。在 H200 的列面板例子中，增加一个 ND 返回值就足以改变最优候选。对同一列面板，910B3 的生产者写 NZ 更贵，两种契约均选择 ND。若权重已驻留设备且用于长归约矩阵乘，910B3 的转换成本在 8 至 16 次复用间出现净收益，H200 在测至 256 次时仍未观察到。下一步可用独立的真实形状序列检验专用入口选择，并优化 910B3 生产者的 NZ 写出，再验证六组图的选择是否变化。
+布局传播给出了直接的编译器判据：\redunderline{先从所有使用者与返回契约求出允许的物理表示}，再\redunderline{比较包含生产者、转换和消费者的整图}时间。在 H200 的列面板例子中，增加一个 ND 返回值就足以改变最优候选。对同一列面板，910B3 的生产者写 NZ 更贵，两种契约均选择 ND。若权重已驻留设备且用于长归约矩阵乘，910B3 的转换成本在 8 至 16 次复用间出现净收益，H200 在测至 256 次时仍未观察到。下一步可用独立的真实形状序列检验专用入口选择，并优化 910B3 生产者的 NZ 写出，再验证六组图的选择是否变化。
 
-\begin{thebibliography}{9}
+
+\clearpage
+\appendix
+\fancyhead[R]{\small\sffamily 附录}
+\small
+\section*{附录}
+\addcontentsline{toc}{section}{附录}
+\section{术语速查}\label{app:ascend-terms}
+\begin{description}
+\item[{\hypertarget{term.data}{\href{https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/API/ascendcopapi/docs/en/api/SIMD-API/basic_api/Kernel-Tiling/GET_TILING_DATA_WITH_STRUCT.md}{TilingData}}}] 主机传给设备内核的运行时参数结构\cite{asctpl}。本文的 Softmax 通用版本从字段 \code{width} 读取逻辑行宽，据此决定一行中哪些元素参与归约。
+\item[{\hypertarget{term.key}{\href{https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/81RC1alpha001/apiref/ascendcopapi/atlasascendc_api_07_0217.html}{TilingKey}}}] 主机用来选择已编译内核实现的标识\cite{asctpl}。对同一行宽 256，本文的主机代码可按策略设键值 0 或 1。键值 0 选择上述通用版本\code{soft\_row<0>}，运行时读取行宽。键值 1 选择 \code{soft\_row<256>}，此时编译器已知行宽，因此可以消去部分边界判断。
+\item[{\hypertarget{term.barrier}{\href{https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/programug/Ascendcopdevg/atlas_ascendc_10_0008.html}{屏障（barrier）}}}] 用于约束流水线中的执行顺序和数据可见性。本文所说的逐块全流水屏障，是在处理一个块后等待相关搬运、计算和写回操作完成，再进入下一阶段或复用槽位；缩小同步范围则只等待当前依赖所需的队列或事件。Ascend C 中，\code{PipeBarrier} 主要约束同一队列内的顺序，\code{SetFlag/WaitFlag} 用于跨队列同步。
+\item[{\hypertarget{term.aclnn}{\href{https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/83RC1alpha002/appdevg/acldevg/aclcppdevg_000017.html}{ACLNN}}}] 昇腾的主机侧算子调用接口。本文的 Softmax 驱动先查询工作区大小并取得执行器，再向设备流提交算子；这两步都计入框架分派实验的整批墙钟时间。
+\item[{\hypertarget{term.units}{\href{https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/83RC1/opdevg/Ascendcopdevg/atlas_ascendc_10_00031.html}{Cube 与 Vector}}}] 昇腾的矩阵计算单元与向量计算单元。在本文的混合线性层中，Cube 计算矩阵乘积，Vector 对结果块加偏置并执行 ReLU。两者交接的块形状会影响后处理成本。
+\item[{\hypertarget{term.formats}{\href{https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/82RC1/devaids/atctool/atlasatc_16_0005.html}{ND 与 FRACTAL\_NZ}}}] ND 是普通张量格式，本文的二维 ND 权重按行连续存放。NZ 将矩阵划成小块，块间按列优先、块内按行优先排列。两者表示相同的逻辑矩阵，读取同一列带时访问的地址不同。
+\end{description}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\linewidth]{figures/nd-to-nz.png}
+\Description{左侧为按行连续存放的 ND 矩阵，右侧为分形后的 NZ 排布。箭头表示矩阵从 ND 到 NZ 的重排，W 和 H 为原始矩阵宽高，W0、H0 为分形内部尺寸。}
+\caption{ND 到 NZ 的数据排布示意图。ND 按行存放；NZ 先补齐并划分分形，再按分形顺序和分形内部顺序存放。图源为昇腾社区的\href{https://raw.gitcode.com/cann/asc-devkit/raw/9.2.0-beta.2/docs/zh/guide/figures/nd2nz_trans_1.png}{ND 到 NZ 排布示意图}。}
+\label{fig:nd-to-nz}
+\end{figure}
+
+\section{实验配置与统计方法}\label{app:methods}
+\paragraph{设备与运行环境}
+三项主实验使用 FP32、设备驻留输入和同平台配对对照。GPU 分别为 Windows WDDM 下的 RTX 5060 Ti（CUDA 13.2，sm\_120）及 Linux/Slurm 上的 H200（CUDA 13.0，sm\_90）。NPU 为 Ascend 910B3，CANN 9.0.0、毕昇 clang 15.0.5；Add 与 Softmax 使用独占队列复测结果。编程接口的讨论还参考 CANN 9.1 系列公开手册，实测结论以本机编译版本为准。H200 的 Add/Softmax、线性层及后续布局对照均使用单卡 Slurm 作业；910B3 的布局对照分别测量驻留权重、加载时转换和图内生成权重。逐轮计时与复算步骤见源码包的 \code{report/README.md}。
+
+\paragraph{配对计时与加速比}
+三项设备主实验对每个形状启动三个独立进程，每进程预热后做 25 轮，轮内随机排列版本。这三项实验中，GPU 每批 64 次；昇腾 Add 与 Softmax 每批 32 次，线性层短、长归约分别为 32 和 4 次。设备事件包围一批连续提交，除以批内次数得到平均单次耗时；两方案用同一进程、同一轮配对。记 $b_r,v_r$ 为基线与待测版本的批次平均耗时，除另行说明，三项主实验以 75 对同轮批次的耗时比中位数报告加速比
+\[
+S=\operatorname{median}_{r=1}^{75}(b_r/v_r).
+\]
+$S>1$ 表示待测版本更快。配对比值的中位数通常不同于两个延迟中位数之商。批次体现短时变化，三个进程才是独立复测层级；图中箱体展示测量分布，不能直接读作总体置信区间。校验、Host 微基准和 profiling 均与设备延迟计时分开。
+
+\input{sections/method}
+\input{sections/case-methods}
+
+\section{AI 使用说明}\label{app:ai-use}
+本项目使用了 ChatGPT 和 Codex。以下按报告位置说明具体用途。
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item 第 1 至 3 章及术语表。检索和整理相关论文、CUDA 与 Ascend C 开发手册，解释术语，对照源程序和编译产物梳理优化条件。
+\item 第 4 章及实验方法附录。协助设计对照实验，编写和调试内核、运行脚本及分析程序，执行设备实验与补测，汇总校验和计时记录，计算配对统计量并绘图。
+\item 正文与讨论。根据小组提出的问题和修改意见，协助分析实验差异、起草和修改报告段落与图注，检查数据与结论的对应关系。
+\item 全文排版。调整 ACM 模板、表格和插图，运行 XeLaTeX 检查语法、引用和字体，渲染 PDF 核对分页与图表位置。
+\end{itemize}
+
+\footnotesize
+\begin{thebibliography}{99}
 \bibitem{halide} Jonathan Ragan-Kelley et al. 2013. Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines. In \emph{PLDI}, 519--530. \href{https://doi.org/10.1145/2491956.2462176}{ACM}.
 \bibitem{cuda} NVIDIA. \emph{CUDA Programming Guide}, 13.1.1, §4.11. \href{https://docs.nvidia.com/cuda/archive/13.1.1/cuda-programming-guide/04-special-topics/async-copies.html}{Asynchronous Data Copies}.
 \bibitem{ascadd} 华为. \emph{Ascend C Operator Development}, CANN 9.1.X. \href{https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/programug/Ascendcopdevg/docs/en/guide/operator_practice/simd_operator_impl/vector_programming/doublebuffer_scenario.md}{DoubleBuffer Scenarios}.
@@ -215,13 +354,11 @@ CUDA C++ 从线程和内存操作出发，Ascend C 的向量范式从张量块�
 \bibitem{triton} Philippe Tillet, H. T. Kung, and David Cox. 2019. Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations. In \emph{MAPL}. \href{https://www.eecs.harvard.edu/~htk/publication/2019-mapl-tillet-kung-cox.pdf}{论文全文}.
 \bibitem{akg} Jie Zhao et al. 2021. AKG: Automatic Kernel Generation for Neural Processing Units using Polyhedral Transformations. In \emph{PLDI}, 1233--1248. \href{https://01.me/projects/AKG/}{论文与作者报告}.
 \bibitem{memoryssa} LLVM Project. \href{https://llvm.org/docs/MemorySSA.html}{\emph{MemorySSA}}. LLVM Documentation.
+\bibitem{cudamodel} NVIDIA. \emph{CUDA Programming Guide}, 13.1.1, §1.2, Figure 2. \href{https://docs.nvidia.com/cuda/archive/13.1.1/cuda-programming-guide/01-introduction/programming-model.html}{Programming Model}. 本文图~\ref{fig:cuda-memory-system} 的原图地址：
+\url{https://docs.nvidia.com/cuda/archive/13.1.1/cuda-programming-guide/_images/gpu-cpu-system-diagram.png}
+\bibitem{asctilingflow} 华为. 2025. \emph{Ascend C 最佳实践}，CANN 社区版 8.2.RC1.alpha001，第 2 章，图 2-1。\href{https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/82RC1alpha001/opdevg/ascendcbestP/CANN社区版\%208.2.RC1.alpha001\%20Ascend\%20C最佳实践\%2001.pdf}{算子 Tiling 传递数据流}。
+图~\ref{fig:ascend-tiling-flow} 所参考的官方分块参数传递示意图（CANN asc-devkit 9.2.0-beta.2）：
+\url{https://raw.gitcode.com/cann/asc-devkit/raw/9.2.0-beta.2/docs/zh/guide/figures/tiling_dataflow.png}
 \end{thebibliography}
 
-\appendix
-\section{数据、图表与复核路径}
-\raggedright
-本文使用的逐轮计时可在源码包中复算。向量加法与逐行归约的数据位于 \code{analysis/models/} 下的 \code{cuda/}、\code{firmus-h200/} 和 \code{ascend/}。线性层位于 \code{analysis/linear/} 的相应目录，昇腾混合实现单列于 \code{ascend/cube/}，RTX 启动与读写对照位于 \code{cuda/controls/}。原仓库各实验目录的 README 记录编译配置、校验和采样条件，对应的 \code{code/} 目录保留执行入口。
-
-图~\ref{fig:add}、图~\ref{fig:soft}、图~\ref{fig:fusion} 均由随文脚本 \code{figures.py} 读取逐轮 CSV 绘制。复算时按设备、形状、进程种子和轮次匹配两个版本，先求每对耗时之比，再跨轮汇总。图~\ref{fig:pipe} 是由上下游依赖推导出的提交顺序示意。图~\ref{fig:effects}使用九个独立进程的差值与区间，源码包附有逐批记录和计算脚本。编译器补充实验分别见 \nolinkurl{analysis/linear/inductor/} 与 \nolinkurl{analysis/linear/supplement/}。课件 \emph{AI Operator Programming Models Introduction} 与 \emph{Parallel Operator Programming} 用于梳理从算子定义到执行调度的叙述顺序；文中图表均重新绘制。
-910B3 的布局、设备复用和后处理逐轮记录见 \nolinkurl{analysis/linear/ascend/layout/followup/results/}；屏障与 ACLNN 分派记录见 \nolinkurl{analysis/models/ascend/followup/results/}。两目录同时保存正确性记录，前者附候选 IR 和回放，后者附设备符号。复核方法见源码包的 \code{report/README.md}。
 \end{document}

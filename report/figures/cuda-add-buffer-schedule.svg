@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="249" viewBox="0 0 840 249" role="img" aria-labelledby="title desc">
+  <title id="title">Single-buffer and double-buffer schedules for CUDA vector addition</title>
+  <desc id="desc">A uses one slot for all three input tiles. C alternates slots so loading the next tile can overlap addition on the current tile. Each thread waits for its own copies before consuming a tile. Columns indicate ordering, not elapsed time.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 18px; fill: #233c4c }
+    .bold { font-weight: bold } .panel { fill: #fcfdfe; stroke: #adbec9 }
+    .load { fill: #e3effb; stroke: #6191b5 } .blue { fill: #185483 }
+    .add { fill: #d6f1e8; stroke: #5d9f8b } .green { fill: #105e4c }
+  </style>
+  <rect x="3" y="4" width="834" height="84" class="panel"/>
+  <text x="14" y="29" class="bold">A. Single buffer</text>
+  <text x="14" y="67" >Slot 0</text>
+  <rect x="84" y="44" width="120" height="35" class="load"/>
+  <text x="144" y="67" text-anchor="middle" class="blue">Load tile 0</text>
+  <rect x="209" y="44" width="120" height="35" class="add"/>
+  <text x="269" y="67" text-anchor="middle" class="green">Add tile 0</text>
+  <rect x="334" y="44" width="120" height="35" class="load"/>
+  <text x="394" y="67" text-anchor="middle" class="blue">Load tile 1</text>
+  <rect x="459" y="44" width="120" height="35" class="add"/>
+  <text x="519" y="67" text-anchor="middle" class="green">Add tile 1</text>
+  <rect x="584" y="44" width="120" height="35" class="load"/>
+  <text x="644" y="67" text-anchor="middle" class="blue">Load tile 2</text>
+  <rect x="709" y="44" width="120" height="35" class="add"/>
+  <text x="769" y="67" text-anchor="middle" class="green">Add tile 2</text>
+  <rect x="3" y="103" width="834" height="141" class="panel"/>
+  <text x="14" y="128" class="bold">C. Double buffer with prefetch</text>
+  <text x="14" y="174" >Slot 0</text>
+  <text x="14" y="217" >Slot 1</text>
+<path d="M268 143v88" stroke="#b9c7cf" stroke-dasharray="3 3"/>
+<path d="M456 143v88" stroke="#b9c7cf" stroke-dasharray="3 3"/>
+<path d="M644 143v88" stroke="#b9c7cf" stroke-dasharray="3 3"/>
+<path d="M84 169h746 M84 212h746" fill="none" stroke="#e0e7eb"/>
+  <rect x="84" y="151" width="181" height="35" class="load"/>
+  <text x="174.5" y="174" text-anchor="middle" class="blue">Load tile 0</text>
+  <rect x="272" y="151" width="181" height="35" class="add"/>
+  <text x="362.5" y="174" text-anchor="middle" class="green">Add tile 0</text>
+  <rect x="272" y="194" width="181" height="35" class="load"/>
+  <text x="362.5" y="217" text-anchor="middle" class="blue">Load tile 1</text>
+  <rect x="460" y="151" width="181" height="35" class="load"/>
+  <text x="550.5" y="174" text-anchor="middle" class="blue">Load tile 2</text>
+  <rect x="460" y="194" width="181" height="35" class="add"/>
+  <text x="550.5" y="217" text-anchor="middle" class="green">Add tile 1</text>
+  <rect x="648" y="151" width="181" height="35" class="add"/>
+  <text x="738.5" y="174" text-anchor="middle" class="green">Add tile 2</text>
+</svg>

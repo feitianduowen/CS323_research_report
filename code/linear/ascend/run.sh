@@ -11,6 +11,9 @@ program=./bench
 out=vector
 if [[ ${1:-vector} == cube ]]; then
     bisheng --npu-arch=dav-2201 -O2 "${includes[@]}" -c cube.asc -o cube.o
+    if [[ -e "$ASCEND_HOME_PATH/lib64/libunified_dlog.so" ]]; then
+        libs+=(-lunified_dlog)
+    fi
     g++ -DUSE_CUBE -O2 bench.cpp cube_setup.cpp cube.o kernels.o "${includes[@]}" \
         "-L$ASCEND_HOME_PATH/lib64" -ltiling_api -lplatform -lregister "${libs[@]}" -o bench_cube
     program=./bench_cube
@@ -18,6 +21,8 @@ if [[ ${1:-vector} == cube ]]; then
 fi
 mkdir -p "$out"
 for seed in 323 324 325; do
-    "$program" "$seed" > "$out/timing-$seed.csv" 2> "$out/checks-$seed.txt"
+    "$program" "$seed" "${2:-main}" > "$out/timing-$seed.csv" 2> "$out/checks-$seed.txt"
 done
-msprof --application="$program trace" --output="$out/profile"
+if [[ ${2:-main} != k-sweep ]]; then
+    msprof --application="$program trace" --output="$out/profile"
+fi

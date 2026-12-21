@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="294" viewBox="0 0 920 294" role="img" aria-labelledby="title desc">
+  <title id="title">Host tiling and device dispatch for Ascend C Softmax</title>
+  <desc id="desc">For the same logical row width of 256, the host records the width in TilingData and sets TilingKey according to the dispatch policy. Key 0 selects the generic implementation, which reads the width at run time. Key 1 selects the full-row implementation, whose template fixes the width at compile time. Only the generic path consumes the width field.</desc>
+  <defs>
+    <marker id="data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#246e91"/></marker>
+    <marker id="key-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#267765"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #233c4c }
+      .panel { fill: #fbfcfd; stroke: #aabdc8; stroke-width: 1.4 }
+      .header { font-size: 24px; font-weight: bold }
+      .sub { font-size: 17px; fill: #496171 }
+      .box { fill: white; stroke: #9fb4c0; stroke-width: 1.4 }
+      .label { font-size: 20px; font-weight: bold }
+      .code { font: 20px Consolas, "Liberation Mono", monospace }
+      .data { fill: #205f80 }
+      .key { fill: #1e6555 }
+      .data-path { fill: none; stroke: #246e91; stroke-width: 2.4 }
+      .key-path { fill: none; stroke: #267765; stroke-width: 2.4 }
+    </style>
+  </defs>
+  <rect width="920" height="294" fill="white"/>
+  <rect x="3" y="3" width="312" height="288" class="panel"/>
+  <rect x="428" y="3" width="489" height="288" class="panel"/>
+  <text x="22" y="34" class="header">Host</text>
+  <text x="22" y="60" class="sub">Example: logical row width N = 256</text>
+  <text x="448" y="34" class="header">Ascend device</text>
+  <text x="448" y="60" class="sub">Two compiled implementations of row Softmax</text>
+
+  <rect x="22" y="84" width="270" height="74" fill="#e8f3fa" stroke="#6a9ab1" stroke-width="1.4"/>
+  <text x="36" y="113" class="code data">TilingData.width</text>
+  <text x="36" y="139" class="sub">Store the logical row width.</text>
+  <rect x="22" y="191" width="270" height="75" fill="#e2f3ed" stroke="#72a595" stroke-width="1.4"/>
+  <text x="36" y="220" class="code key">TilingKey</text>
+  <text x="36" y="246" class="sub">Set the key by dispatch policy.</text>
+
+  <path d="M292 107 H579" class="data-path" marker-end="url(#data-arrow)"/>
+  <text x="359" y="98" class="sub data" text-anchor="middle">width = 256</text>
+  <path d="M292 228 H475 V147 H579" class="key-path" marker-end="url(#key-arrow)"/>
+  <path d="M475 228 H579" class="key-path" marker-end="url(#key-arrow)"/>
+  <circle cx="475" cy="228" r="3.6" fill="#267765"/>
+  <text x="526" y="139" class="sub key" text-anchor="middle">key = 0</text>
+  <text x="526" y="219" class="sub key" text-anchor="middle">key = 1</text>
+
+  <rect x="580" y="79" width="319" height="92" class="box"/>
+  <text x="595" y="104" class="label">Generic</text>
+  <text x="595" y="131" class="code">soft_row&lt;0&gt;</text>
+  <text x="595" y="156" class="sub">Read the width at run time.</text>
+  <rect x="580" y="186" width="319" height="91" class="box"/>
+  <text x="595" y="211" class="label">Full row</text>
+  <text x="595" y="238" class="code">soft_row&lt;256&gt;</text>
+  <text x="595" y="263" class="sub">Width fixed at compile time.</text>
+</svg>

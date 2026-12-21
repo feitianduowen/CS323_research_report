@@ -1,0 +1,1 @@
+31638|COMPLETED|00:00:52|00:16:00|billing=4,cpu=4,gres/gpu=1,mem=64492M,node=1

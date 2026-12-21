@@ -42,4 +42,4 @@
 
 从仓库根目录运行 `python code/linear/ascend/plans.py analysis/linear/ascend`。将 [Ascend 源码目录](../../../code/linear/ascend)下的文件与生成的 plans.inc 放在开发机同一目录，进入该目录运行 `bash run.sh vector`。可用 CANN_ENV 指定环境脚本。运行后执行 `python3 analyze.py vector` 验证校验记录并生成汇总。
 
-混合版本运行 `bash run.sh cube`，再执行 `python3 analyze.py cube`。每次运行的原始计时、校验输出及独立 msprof 轨迹均保存在对应目录。设备上本次实际运行的目录为 `/home/developer/cs323-linear-V6J3iK`。
+混合版本运行 `bash run.sh cube`，再执行 `python3 analyze.py cube`。每次运行的原始计时、校验输出及独立 msprof 轨迹均保存在对应目录。设备上本次实际运行的目录为 `/home/user/cs323-linear-V6J3iK`。

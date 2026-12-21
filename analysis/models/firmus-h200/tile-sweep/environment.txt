@@ -1,0 +1,8 @@
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA H200, 610.57.04, 143771 MiB, 9.0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+81a20c6725f42ad0f7d399fa9566322638c34b07f5e7ba4dba348fe3f759c27e  bench.cu

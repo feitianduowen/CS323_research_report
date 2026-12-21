@@ -9,8 +9,10 @@ SEEDS = [801, 802, 803]
 GROUPS = [("col", 8192), ("row", 8192), ("gemm", 16), ("gemm", 512)]
 REUSE = [1, 4, 16, 64]
 
-def reuse_counts(op, pilot=False):
-    return REUSE + ([128, 160, 192, 256, 512] if op == "col" and not pilot else [])
+def reuse_counts(op, pilot=False, extended=False):
+    if op == "col" and not pilot:
+        return REUSE + [128, 160, 192, 256, 512]
+    return REUSE + ([256, 512] if extended else [])
 
 def read(file):
     with file.open(encoding="utf-8-sig",newline="") as f:
@@ -26,6 +28,8 @@ def summarize(folder, pilot):
     output=[]
     seeds=[]
     pairs=defaultdict(dict)
+    extra = folder / "long-reuse"
+    extended = not pilot and extra.is_dir()
     for seed in SEEDS:
         checks=read(folder/f"checks-{seed}.csv")
         want={(name,p,1048576) for name in ["col_nd","col_nz","row_nd","row_nz"] for p in range(32)}
@@ -35,17 +39,23 @@ def summarize(folder, pilot):
         assert {(c["case"],int(c["phase_or_k"]),int(c["words"])) for c in checks}==want
         rows=read(folder/f"timing-{seed}.csv")
         assert len(rows)==25*sum(3*len(reuse_counts(op,pilot))+1 for op,_ in GROUPS)
+        if extended:
+            assert read(extra/f"checks-{seed}.csv") == checks
+            more = read(extra/f"timing-{seed}.csv")
+            assert len(more) == 3 * 2 * 25 * 3
+            assert all(r["case"] != "col" and int(r["reuse"]) in (256,512) for r in more)
+            rows.extend(more)
         for row in rows:
             op=row["case"]; size=int(row["size"]); r=int(row["reuse"]); phase=int(row["phase"])
             batches=int(row["batches"]); rd=int(row["round"]); mode=row["variant"]
             key=(op,size,r,seed,rd)
-            assert (op,size) in GROUPS and r in reuse_counts(op,pilot) and 0<=rd<25 and 0<=phase<32
+            assert (op,size) in GROUPS and r in reuse_counts(op,pilot,extended) and 0<=rd<25 and 0<=phase<32
             assert batches==(2 if r>1 else 32 if op=="gemm" else 8)
             assert mode not in pairs[key] and float(row["sequence_us"])>0
             pairs[key][mode]=float(row["sequence_us"])
             assert pairs[key].setdefault("phase",phase)==phase
     for op,size in GROUPS:
-        for r in reuse_counts(op,pilot):
+        for r in reuse_counts(op,pilot,extended):
             pooled=[]
             for seed in SEEDS:
                 run=[pairs[op,size,r,seed,i] for i in range(25)]
@@ -88,11 +98,11 @@ def plot(folder):
     import matplotlib.pyplot as plt
     fig,axes=plt.subplots(1,2,figsize=(8.6,3.5),layout="constrained")
     data=read(folder/"summary.csv")
-    for (op,k),label,marker in zip(GROUPS,["Column panels","Row bands","GEMM K=16","GEMM K=512"],["o","s","^","D"]):
+    for (op,k),label,marker,style in zip(GROUPS,["Column panels","Row bands","GEMM K=16","GEMM K=512"],["o","s","^","D"],["-","--","-.",":"]):
         rows=[r for r in data if r["case"]==op and int(r["size"])==k]
         for ax,field in zip(axes,["packed_speedup","including_pack_speedup"]):
             ax.plot([int(r["reuse"]) for r in rows],[float(r[field]) for r in rows],
-                    marker=marker,label=label,lw=1.4,ms=4)
+                    marker=marker,label=label,lw=1.4,ms=5,linestyle=style,markerfacecolor="none",clip_on=False)
     for ax,title in zip(axes,["NZ already packed","One pack included"]):
         ticks=[1,4,16,64,256,512]
         ax.set_xscale("log",base=4);ax.set_xticks(ticks,[str(r) for r in ticks])

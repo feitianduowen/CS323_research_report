@@ -61,3 +61,5 @@ ND、NZ、含转换的耗时列分别取 75 批中位数。加速比先在同一
 python3 code/models/cuda/nz/analyze.py analysis/models/firmus-h200/nz --plot
 python3 code/models/cuda/nz/analyze.py analysis/models/firmus-h200/nz/pilot --pilot
 ```
+
+作业 31660 在 H200 上补齐行带与两种 GEMM 的 R=256、512，计时口径同上。新增 1,350 个批计时、405 项正确性校验，原始记录在 `long-reuse/`。在独立目录放入当前 bench.cu 与 long-reuse.sbatch 并提交后，将 results 放入主数据目录的 long-reuse 子目录，运行上述主分析命令生成合并汇总和图。原有采样的行保持原值。

@@ -1,0 +1,4 @@
+case,phase_or_k,words,status
+packed_weights,8192,33554432,pass
+packed_weights,16,8192,pass
+packed_weights,512,262144,pass

@@ -1,0 +1,16 @@
+// Derived from the adjacent fx_graph_transformed.py (K = 16, FP32).
+// Arrows represent tensor dataflow. X, W and b name the FX input arguments.
+digraph FX {
+  graph [rankdir=TB, bgcolor="white", pad=0.14, nodesep=0.32, ranksep=0.40];
+  node [shape=box, fontname="Arial", fontsize=13, margin="0.15,0.08", style=filled, color="#66869a", fillcolor="#eef5f9", fontcolor="#203b4b"];
+  edge [color="#486577", arrowsize=0.70, penwidth=1.25, fontname="Arial", fontsize=11];
+  { rank=same; arg0_1 [label="X", fillcolor="white"]; arg1_1 [label="W", fillcolor="white"]; arg2_1 [label="b", fillcolor="white"]; }
+  addmm_default [label="aten.addmm\nU = XW + b"];
+  arg2_1 -> addmm_default;
+  arg0_1 -> addmm_default;
+  arg1_1 -> addmm_default;
+  relu [label="aten.relu\nY = ReLU(U)"];
+  addmm_default -> relu;
+  output [label="return Y", fillcolor="#e4f2eb", color="#54816f", penwidth=1.4];
+  relu -> output;
+}

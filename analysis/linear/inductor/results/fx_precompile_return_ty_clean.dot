@@ -1,0 +1,16 @@
+digraph FXPrecompile {
+  graph [rankdir=TB, bgcolor="white", pad=0.10, nodesep=0.30, ranksep=0.38];
+  node [shape=box, style="filled", fontname="Arial", fontsize=13, margin="0.16,0.09", color="#66869a", fillcolor="#eef5f9", fontcolor="#203b4b"];
+  edge [color="#486577", arrowsize=0.70, penwidth=1.25];
+  x [label="X", fillcolor="white"]; w [label="W", fillcolor="white"]; bias [label="b", fillcolor="white"];
+  { rank=same; x; w; bias; }
+  matmul [label="Matmul
+T = XW", fillcolor="#fff4ac"];
+  add [label="Add bias
+U = T + b", fillcolor="#ffe4b4"];
+  relu [label="ReLU
+Y = ReLU(U)", fillcolor="#ffddbf"];
+  output [label="return T, Y", fillcolor="#d9eee7", color="#54816f"];
+  x -> matmul; w -> matmul; matmul -> add; bias -> add; add -> relu; relu -> output;
+  matmul -> output [label="T", color="#a74224", fontcolor="#a74224", penwidth=2.2];
+}
